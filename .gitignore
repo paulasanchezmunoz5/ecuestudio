@@ -1,0 +1,8 @@
+# Solo se publica la web final
+assets/*
+!assets/icons/
+assets/icons/demo/
+version-*.html
+names.json
+.DS_Store
+.taste-skill/
