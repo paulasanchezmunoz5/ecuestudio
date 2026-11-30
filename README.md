@@ -12,7 +12,11 @@ Hecha siguiendo el TikTok de los 8 pasos (referencia de estilo: web cinematográ
 
 `version-2.html` = versión anterior (kit Taste + efecto caos→orden).
 
-## Cómo verla
+## Enlace público (para enseñarla)
+https://paulasanchezmunoz5.github.io/orquesta-studio/ · repo público `paulasanchezmunoz5/orquesta-studio` (GitHub Pages, rama `main`).
+Para actualizarla: `git add -A && git commit -m "..." && git push` desde esta carpeta; en 1-2 minutos se ve el cambio.
+
+## Cómo verla en local
 `cd "productos/web-orquesta" && python3 -m http.server 8765` → http://127.0.0.1:8765 (con doble clic no funciona).
 
 ## Falta
