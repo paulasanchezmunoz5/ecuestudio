@@ -12,6 +12,18 @@ Hecha siguiendo el TikTok de los 8 pasos (referencia de estilo: web cinematográ
 
 `version-2.html` = versión anterior (kit Taste + efecto caos→orden).
 
+## Logo
+Carpeta `logo/`: horizontal (oscuro y claro), vertical (oscuro y claro), símbolo e icono de app, en SVG (letras convertidas a trazos). Hoja de muestra: `logo/index.html` (en la web: /logo/). Colores: negro #0A0A0B, marfil #F2EFE8, dorado #C8A96A (sobre claro #9A7B3F). Fuentes: Instrument Serif + Inter.
+
+## Para revisar con Nil antes de publicar
+- [ ] Mensaje: «Especialistas en optimizar procesos» + «Sistemas desde cero». ¿Se entiende en 5 segundos?
+- [ ] Logo (símbolo de tres arcos) y nombre Orquesta Studio.
+- [ ] Textos de servicios, método (Diagnóstico → Propuesta cerrada → Implantación) y compromisos: ¿podemos cumplir todo? (presupuesto cerrado, el sistema es vuestro, interlocutor único, RGPD).
+- [ ] Ejemplos (carnicería, restaurantes, servicio técnico, pastelería): ¿añadir/quitar alguno?
+- [ ] Preguntas frecuentes.
+- [ ] Datos que faltan: teléfono, email, envío real del formulario, datos legales (aviso legal, privacidad, cookies).
+- [ ] Después: comprar dominio (orquestastudio.com / .es) y conectarlo.
+
 ## Enlace público (para enseñarla)
 https://paulasanchezmunoz5.github.io/orquesta-studio/ · repo público `paulasanchezmunoz5/orquesta-studio` (GitHub Pages, rama `main`).
 Para actualizarla: `git add -A && git commit -m "..." && git push` desde esta carpeta; en 1-2 minutos se ve el cambio.
