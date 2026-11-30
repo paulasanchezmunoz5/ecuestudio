@@ -1,4 +1,4 @@
-# Orquesta Studio · web (procesos y software a medida para pymes)
+# Orquesta Studio · web (especialistas en optimización de procesos y sistemas desde cero)
 
 ## Cómo diseñar aquí
 Diseña como un **diseñador UI senior de una agencia premiada** (nivel Awwwards / Apple / Linear):
@@ -11,6 +11,7 @@ Diseña como un **diseñador UI senior de una agencia premiada** (nivel Awwwards
 - Accesible: contraste 4.5:1 en texto, foco visible, textos reales en HTML (el 3D nunca lleva texto que no esté también en la página).
 
 ## Reglas de contenido
+- Mensaje principal: **especialistas en optimizar procesos y en crear sistemas desde cero**. No presentarse como "software a medida para pymes" (hay demasiados).
 - Copia en castellano, clara, sin palabras huecas ("innovador", "soluciones integrales", "potenciar"...).
 - No inventar clientes, testimonios ni cifras de resultados. Los ejemplos son "ejemplos de lo que construimos".
 - La marca es **Orquesta Studio** (dominio aún sin comprar).
