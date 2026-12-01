@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /generador/
+Disallow: /version-
+
+Sitemap: https://paulasanchezmunoz5.github.io/ecuestudio/sitemap.xml

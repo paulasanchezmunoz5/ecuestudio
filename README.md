@@ -13,11 +13,11 @@ Hecha siguiendo el TikTok de los 8 pasos (referencia de estilo: web cinematográ
 `version-2.html` = versión anterior (kit Taste + efecto caos→orden).
 
 ## Logo
-Carpeta `logo/`: tres hojas apiladas (las de atrás torcidas = caos; la de delante recta y en verde = sistema) + «EcueStudio» en Bricolage Grotesque. Versiones horizontal y vertical (oscuro/claro), símbolo e icono, en SVG con letras en trazos. Muestra: `logo/index.html`.
+Carpeta `logo/` (nuevo desde 1-12-2026): una «e» de un solo trazo continuo (el proceso sin pasos de más) que acaba en un punto (el resultado) + «EcueStudio» en Bricolage Grotesque. Versiones horizontal y vertical (oscuro/claro), símbolo e icono, en SVG con letras en trazos. Muestra: `logo/index.html`.
 
 ## Para revisar con Nil antes de publicar
 - [ ] Mensaje: «Especialistas en optimizar procesos» + «Sistemas desde cero». ¿Se entiende en 5 segundos?
-- [ ] Logo (símbolo de tres arcos) y nombre EcueStudio.
+- [ ] Logo (la «e» de un trazo con punto) y nombre EcueStudio.
 - [ ] Textos de servicios, método (Diagnóstico → Propuesta cerrada → Implantación) y compromisos: ¿podemos cumplir todo? (presupuesto cerrado, el sistema es vuestro, interlocutor único, RGPD).
 - [ ] Ejemplos (carnicería, restaurantes, servicio técnico, pastelería): ¿añadir/quitar alguno?
 - [ ] Preguntas frecuentes.
@@ -36,3 +36,9 @@ Para actualizarla: `git add -A && git commit -m "..." && git push` desde esta ca
 - [ ] Teléfono, email y envío real del formulario (ahora mailto a hola@ecuestudio.example).
 - [ ] Revisar promesas ("primera reunión sin coste", "precio cerrado").
 - [x] El kit de la v2 queda fuera del repositorio (`.gitignore`).
+
+## SEO (desde 1-12-2026)
+- 7 páginas, una por cada cosa que busca la gente en Google: `optimizacion-de-procesos/`, `crm-a-medida/`, `aplicacion-de-pedidos/`, `control-de-stock/`, `gestion-de-turnos/`, `partes-de-trabajo/`, `digitalizar-procesos/`.
+- Se generan con `python3 generador/paginas.py` (textos dentro del archivo). No editar los `index.html` de esas carpetas a mano: se sobrescriben.
+- Portada: título y descripción con palabras de búsqueda, sección «Sistemas que creamos a medida» con enlaces, datos estructurados (JSON-LD), `sitemap.xml` y `robots.txt`.
+- **Al comprar el dominio:** cambiar `BASE` en `generador/paginas.py` y la dirección en `index.html` (canonical, og:url, og:image, JSON-LD), ejecutar el generador, dar de alta la web en Google Search Console y enviar el `sitemap.xml`.
