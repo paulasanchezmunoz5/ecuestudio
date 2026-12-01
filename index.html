@@ -409,6 +409,51 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
 .real__note{margin:28px 0 0;color:var(--muted);font-size:13px}
 @media (max-width:1023px){.facts{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.show{padding-right:0;padding-bottom:0}.phone{position:relative;width:62%;margin:-60px 0 0 auto}.facts{grid-template-columns:1fr}.hero h1{font-size:14vw}.ch__big{font-size:11.5vw}}
+
+/* contact wizard */
+.contact2{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,80px);align-items:start}
+.contact2 h2{font-size:clamp(40px,5vw,80px)}
+.contact2 .lead{margin-top:22px}
+.next{list-style:none;counter-reset:n;margin:36px 0 0;padding:0;display:grid;gap:18px}
+.next li{counter-increment:n;display:grid;grid-template-columns:36px 1fr;gap:2px 14px}
+.next li::before{content:counter(n);grid-row:1/3;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font:600 14px/1 var(--display);color:var(--amber)}
+.next b{font:600 17px/1.3 var(--display);color:var(--ink)}.next span{color:var(--ink2);font-size:15px}
+.case{margin-top:36px;padding:20px 22px;border-radius:14px;border:1px dashed var(--line2);background:rgba(198,243,107,.03)}
+.case__t{margin:0 0 10px;font:600 12px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.case ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
+.case li{display:grid;grid-template-columns:90px 1fr;gap:10px}.case li span{color:var(--muted)}.case li b{font-weight:500;color:var(--ink)}
+.case .case__empty{display:block;color:var(--muted)}
+.wiz{padding:clamp(22px,3vw,38px);border-radius:20px;background:#0e1c17;border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(0,0,0,.8)}
+.wiz__top{display:flex;align-items:center;gap:16px;margin-bottom:26px;font:500 13px/1 var(--text);color:var(--muted)}
+.wiz__bar{flex:1;height:4px;border-radius:4px;background:var(--line)}.wiz__bar i{display:block;height:100%;width:25%;border-radius:4px;background:var(--amber);transition:width .5s var(--ease)}
+.wiz__p{border:0;margin:0;padding:0;display:none;min-width:0}
+.wiz__p.on{display:block;animation:paneIn .45s var(--ease)}
+.wiz__p legend{font:650 clamp(24px,2.2vw,32px)/1.1 var(--display);letter-spacing:-.025em;color:var(--ink);padding:0;margin-bottom:6px}
+.wiz__hint{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+.wiz__q{margin:22px 0 10px;font:600 14px/1 var(--text);color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line2);font:500 15px/1.2 var(--text);color:var(--ink2);transition:border-color .2s,background-color .2s,color .2s,transform .15s var(--ease)}
+.chip span::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);transition:background-color .2s,border-color .2s}
+.chip:hover span{border-color:var(--ink2);color:var(--ink)}
+.chip input:checked+span{border-color:var(--amber);background:rgba(198,243,107,.1);color:var(--ink)}
+.chip input:checked+span::before{background:var(--amber);border-color:var(--amber)}
+.chip input:focus-visible+span{outline:2px solid var(--amber);outline-offset:2px}
+.chip:active span{transform:scale(.97)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.grid2 .full{grid-column:1/-1}
+.wiz .f{margin-top:0}.wiz .f.full{margin-top:16px}.grid2 .f.full{margin-top:0}
+.wiz .f label small{color:var(--muted);font-weight:400}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:14px;color:var(--ink2);cursor:pointer}
+.consent input{width:18px;height:18px;margin-top:2px;accent-color:#c6f36b;flex:none}
+.wiz__err{margin:14px 0 0;min-height:1em;font-size:14px;color:#ffb4a2}
+.wiz__nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.wiz__nav .btn--main{margin-left:auto}
+.wiz [hidden]{display:none!important}
+.wiz__done h3{font:650 30px/1.1 var(--display);letter-spacing:-.025em;margin-bottom:10px}.wiz__done p{color:var(--ink2);margin:0}
+@media (max-width:1023px){.contact2{grid-template-columns:1fr}.case{display:none}}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}.chip span{font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -487,7 +532,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
 
   <section class="s real" id="sistema" aria-labelledby="re-h">
     <div class="wrap">
-      <div class="s__head rv"><h2 id="re-h">Un sistema real, diseñado desde cero</h2><p>Pedidos entre tiendas y obrador para una cadena con obrador propio. Analizamos su proceso, lo simplificamos y construimos el sistema que hoy lo hace funcionar en el móvil, la tablet y el ordenador.</p></div>
+      <div class="s__head rv"><h2 id="re-h">Un sistema real, diseñado desde cero</h2><p>Pedidos entre tiendas y obrador para una cadena con obrador propio. Analizamos su proceso, lo simplificamos y lo diseñamos para que funcione en el móvil, la tablet y el ordenador.</p></div>
       <div class="show rv">
         <div class="show__tabs" role="tablist" aria-label="Pantallas del sistema">
           <button class="show__tab" role="tab" aria-selected="true" aria-controls="sh-1" id="sht-1">Obrador</button>
@@ -532,7 +577,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
         <article class="card c4 rv">
           <div class="card__txt"><h3>Sistemas desde cero</h3><p>Diseñados para vuestro proceso, solo con lo que necesitáis.</p></div>
           <div class="card__vis" aria-hidden="true">
-            <div class="ui" style="left:30px;right:-20px;top:0">
+            <div class="ui" style="left:30px;right:30px;top:0">
               <div class="ui__h">Vuestro sistema <small>3 de 4</small></div>
               <div class="tg"><span><b>Pedidos</b><small>Entre tiendas y almacén</small></span><span class="sw on"></span></div>
               <div class="tg"><span><b>Stock</b><small>Avisos de mínimos</small></span><span class="sw on"></span></div>
@@ -542,7 +587,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
           </div>
         </article>
         <article class="card c6 rv">
-          <div class="card__txt"><h3>Integración con vuestras herramientas</h3><p>Vuestro ERP y vuestros programas se mantienen.</p></div>
+          <div class="card__txt"><h3>Integración con vuestras herramientas</h3><p>Seguís con SAP u otro ERP, pero con una herramienta sencilla encima que el equipo sí quiere usar.</p></div>
           <div class="card__vis hub" aria-hidden="true">
             <svg viewBox="0 0 400 250">
               <defs><radialGradient id="hg"><stop offset="0" stop-color="#c6f36b" stop-opacity=".5"/><stop offset="1" stop-color="#c6f36b" stop-opacity="0"/></radialGradient></defs>
@@ -557,7 +602,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
               <g><rect x="36" y="140" width="48" height="40" rx="10" fill="#141821" stroke="rgba(255,255,255,.16)"/><image href="assets/icons/gmail.svg" x="48" y="148" width="24" height="24"/></g>
               <g><rect x="316" y="140" width="48" height="40" rx="10" fill="#141821" stroke="rgba(255,255,255,.16)"/><image href="assets/icons/shopify.svg" x="328" y="148" width="24" height="24"/></g>
               <g><rect x="116" y="205" width="48" height="40" rx="10" fill="#141821" stroke="rgba(255,255,255,.16)"/><image href="assets/icons/google-calendar.svg" x="128" y="213" width="24" height="24"/></g>
-              <g><rect x="236" y="205" width="48" height="40" rx="10" fill="#141821" stroke="rgba(255,255,255,.16)"/><image href="assets/icons/stripe.svg" x="248" y="213" width="24" height="24"/></g>
+              <g><rect x="236" y="205" width="48" height="40" rx="10" fill="#141821" stroke="rgba(255,255,255,.16)"/><image href="assets/icons/sap.svg" x="246" y="213" width="28" height="24"/></g>
             </svg>
           </div>
         </article>
@@ -654,7 +699,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
       <div class="cgrid rv">
         <div><h3>Presupuesto cerrado</h3><p>Alcance, plazo y precio por escrito antes de empezar. Sin sorpresas.</p></div>
         <div><h3>El sistema es vuestro</h3><p>El software y los datos son de vuestra empresa. Podéis exportarlos cuando queráis.</p></div>
-        <div><h3>Interlocutor único</h3><p>Habláis siempre con quien diseña y programa vuestro sistema.</p></div>
+        <div><h3>Entregas por fases</h3><p>Validáis cada fase funcionando antes de pasar a la siguiente. Nada de esperar meses para ver resultados.</p></div>
         <div><h3>Confidencialidad</h3><p>Tratamos la información de vuestro negocio bajo acuerdo de confidencialidad y conforme al RGPD.</p></div>
       </div>
     </div>
@@ -668,9 +713,9 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
       <div class="rv"><h2 id="faq-h">Preguntas</h2><p class="lead" style="margin-top:20px">Lo que nos suelen preguntar en la primera reunión.</p></div>
       <div class="qa rv">
         <div><h3>¿Cuánto cuesta?</h3><p>Depende de lo que haya que construir. Tras la primera reunión os damos un precio cerrado, por fases, para que sepáis qué pagáis en cada momento.</p></div>
-        <div><h3>¿Tenemos que cambiar de programa de gestión?</h3><p>No. El sistema convive con vuestro ERP o TPV y le pasa los datos en el formato que pida, por ejemplo un Excel con vuestros códigos.</p></div>
+        <div><h3>¿Tenemos que cambiar de programa de gestión?</h3><p>No. El sistema convive con vuestro ERP (SAP, A3, Holded…) o TPV y le pasa los datos en el formato que pida. Muchas empresas siguen con su ERP y usan nuestra herramienta como la cara amable del día a día.</p></div>
         <div><h3>Mi equipo no es de ordenadores. ¿Lo usará?</h3><p>Está pensado para eso: botones grandes, pocos pasos y en el móvil o la tablet que ya tenéis. Lo explicamos con el equipo delante.</p></div>
-        <div><h3>¿Y si mañana necesitamos algo más?</h3><p>Se añade. El sistema es vuestro y crece con el negocio: un local nuevo, otro proceso o un informe más.</p></div>
+        <div><h3>¿Y si mañana necesitamos algo más?</h3><p>El sistema está pensado para crecer: un local nuevo, otro proceso o un informe más. Cada ampliación se presupuesta aparte, con el mismo método: alcance y precio cerrados antes de empezar.</p></div>
         <div><h3>¿Trabajáis fuera de Barcelona?</h3><p>Sí, en toda España. La primera reunión puede ser en vuestro local o por videollamada.</p></div>
       </div>
     </div>
@@ -678,16 +723,58 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
 
   <section class="s" id="contacto" aria-labelledby="ct-h">
     <div class="glow-bg" aria-hidden="true"></div>
-    <div class="wrap contact">
-      <div class="rv"><h2 id="ct-h">Hablemos de vuestros procesos</h2><p class="lead" style="margin-top:24px">Contadnos brevemente qué os gustaría mejorar. Os contactamos en un día laborable para concertar la reunión de diagnóstico, presencial u online.</p></div>
-      <form class="form rv" id="form" novalidate>
-        <div class="f"><label for="f-n">Nombre</label><input id="f-n" autocomplete="name" required><span class="err" id="e-n"></span></div>
-        <div class="f"><label for="f-c">Empresa</label><input id="f-c" autocomplete="organization" required><span class="err" id="e-c"></span></div>
-        <div class="f full"><label for="f-t">Teléfono</label><input id="f-t" type="tel" inputmode="tel" autocomplete="tel" required><span class="err" id="e-t"></span></div>
-        <div class="f full"><label for="f-m">Qué os gustaría mejorar</label><textarea id="f-m" required></textarea><span class="err" id="e-m"></span></div>
-        <button class="btn btn--main" type="submit">Pedir una reunión <svg class="arr" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="ok-msg" id="okMsg" role="status">Se ha abierto tu correo con la petición. Al enviarla, te llamamos en un día laborable.</div>
-        <small>Usamos estos datos solo para responderte.</small>
+    <div class="wrap contact2">
+      <div class="contact2__intro rv">
+        <h2 id="ct-h">Hablemos de vuestros procesos</h2>
+        <p class="lead">Contadnos en un minuto cómo trabajáis hoy. Con esto llegamos a la primera reunión sabiendo ya por dónde empezar.</p>
+        <ol class="next">
+          <li><b>Revisamos vuestro caso</b><span>Leemos lo que nos contáis y preparamos preguntas concretas.</span></li>
+          <li><b>Os llamamos</b><span>En un día laborable, para confirmar el alcance y concertar la reunión.</span></li>
+          <li><b>Reunión de diagnóstico</b><span>En vuestras instalaciones o por videollamada, sin coste.</span></li>
+        </ol>
+        <div class="case" aria-live="polite"><p class="case__t">Vuestro caso</p><ul id="caseList"><li class="case__empty">Aún no has elegido nada.</li></ul></div>
+      </div>
+      <form class="wiz rv" id="wiz" novalidate>
+        <div class="wiz__top"><span id="wizStep">Paso 1 de 4</span><div class="wiz__bar"><i id="wizBar"></i></div></div>
+        <fieldset class="wiz__p on" data-step="1">
+          <legend>¿Qué os gustaría mejorar?</legend><p class="wiz__hint">Elige todo lo que aplique.</p>
+          <div class="chips"><label class="chip"><input type="checkbox" name="mejorar" value="Pedidos entre tiendas o almacén"><span>Pedidos entre tiendas o almacén</span></label><label class="chip"><input type="checkbox" name="mejorar" value="Producción y planificación"><span>Producción y planificación</span></label><label class="chip"><input type="checkbox" name="mejorar" value="Stock e inventario"><span>Stock e inventario</span></label><label class="chip"><input type="checkbox" name="mejorar" value="Compras a proveedores"><span>Compras a proveedores</span></label><label class="chip"><input type="checkbox" name="mejorar" value="Turnos de personal"><span>Turnos de personal</span></label><label class="chip"><input type="checkbox" name="mejorar" value="Avisos e incidencias"><span>Avisos e incidencias</span></label><label class="chip"><input type="checkbox" name="mejorar" value="Encargos de clientes"><span>Encargos de clientes</span></label><label class="chip"><input type="checkbox" name="mejorar" value="Informes y datos para decidir"><span>Informes y datos para decidir</span></label><label class="chip"><input type="checkbox" name="mejorar" value="Otro proceso"><span>Otro proceso</span></label></div>
+          <p class="wiz__err" id="err1"></p>
+        </fieldset>
+        <fieldset class="wiz__p" data-step="2">
+          <legend>¿Cómo lo hacéis hoy?</legend><p class="wiz__hint">Elige todo lo que uséis.</p>
+          <div class="chips"><label class="chip"><input type="checkbox" name="hoy" value="Papel"><span>Papel</span></label><label class="chip"><input type="checkbox" name="hoy" value="WhatsApp"><span>WhatsApp</span></label><label class="chip"><input type="checkbox" name="hoy" value="Excel o Google Sheets"><span>Excel o Google Sheets</span></label><label class="chip"><input type="checkbox" name="hoy" value="Correo electrónico"><span>Correo electrónico</span></label><label class="chip"><input type="checkbox" name="hoy" value="SAP"><span>SAP</span></label><label class="chip"><input type="checkbox" name="hoy" value="Otro ERP (A3, Holded, Sage…)"><span>Otro ERP (A3, Holded, Sage…)</span></label><label class="chip"><input type="checkbox" name="hoy" value="Una aplicación que no nos convence"><span>Una aplicación que no nos convence</span></label><label class="chip"><input type="checkbox" name="hoy" value="Nada todavía"><span>Nada todavía</span></label></div>
+          <p class="wiz__err" id="err2"></p>
+        </fieldset>
+        <fieldset class="wiz__p" data-step="3">
+          <legend>Vuestra empresa</legend>
+          <p class="wiz__q">Sector</p><div class="chips"><label class="chip"><input type="radio" name="sector" value="Comercio con tiendas"><span>Comercio con tiendas</span></label><label class="chip"><input type="radio" name="sector" value="Obrador o producción"><span>Obrador o producción</span></label><label class="chip"><input type="radio" name="sector" value="Hostelería y restauración"><span>Hostelería y restauración</span></label><label class="chip"><input type="radio" name="sector" value="Servicio técnico"><span>Servicio técnico</span></label><label class="chip"><input type="radio" name="sector" value="Distribución y almacén"><span>Distribución y almacén</span></label><label class="chip"><input type="radio" name="sector" value="Oficina o despacho"><span>Oficina o despacho</span></label><label class="chip"><input type="radio" name="sector" value="Otro"><span>Otro</span></label></div>
+          <p class="wiz__q">Personas en la empresa</p><div class="chips"><label class="chip"><input type="radio" name="personas" value="1-10"><span>1-10</span></label><label class="chip"><input type="radio" name="personas" value="11-50"><span>11-50</span></label><label class="chip"><input type="radio" name="personas" value="51-200"><span>51-200</span></label><label class="chip"><input type="radio" name="personas" value="Más de 200"><span>Más de 200</span></label></div>
+          <p class="wiz__q">¿Cuándo os gustaría tenerlo?</p><div class="chips"><label class="chip"><input type="radio" name="cuando" value="Lo antes posible"><span>Lo antes posible</span></label><label class="chip"><input type="radio" name="cuando" value="En los próximos 3 meses"><span>En los próximos 3 meses</span></label><label class="chip"><input type="radio" name="cuando" value="Estamos explorando"><span>Estamos explorando</span></label></div>
+          <p class="wiz__err" id="err3"></p>
+        </fieldset>
+        <fieldset class="wiz__p" data-step="4">
+          <legend>¿Cómo os contactamos?</legend>
+          <div class="grid2">
+            <div class="f"><label for="f-n">Nombre</label><input id="f-n" autocomplete="name" required><span class="err" id="e-n"></span></div>
+            <div class="f"><label for="f-c">Empresa</label><input id="f-c" autocomplete="organization" required><span class="err" id="e-c"></span></div>
+            <div class="f"><label for="f-r">Cargo <small>(opcional)</small></label><input id="f-r" autocomplete="organization-title"></div>
+            <div class="f"><label for="f-t">Teléfono</label><input id="f-t" type="tel" inputmode="tel" autocomplete="tel" required><span class="err" id="e-t"></span></div>
+            <div class="f full"><label for="f-e">Email</label><input id="f-e" type="email" inputmode="email" autocomplete="email" required><span class="err" id="e-e"></span></div>
+          </div>
+          <p class="wiz__q">Primera reunión</p><div class="chips"><label class="chip"><input type="radio" name="reunion" value="En nuestras instalaciones"><span>En nuestras instalaciones</span></label><label class="chip"><input type="radio" name="reunion" value="Por videollamada"><span>Por videollamada</span></label><label class="chip"><input type="radio" name="reunion" value="Nos da igual"><span>Nos da igual</span></label></div>
+          <div class="f full"><label for="f-m">¿Algo más que debamos saber? <small>(opcional)</small></label><textarea id="f-m" rows="3"></textarea></div>
+          <label class="consent"><input type="checkbox" id="f-ok"><span>Acepto que EcueStudio use estos datos solo para responder a mi solicitud.</span></label>
+          <p class="wiz__err" id="err4"></p>
+        </fieldset>
+        <div class="wiz__done" id="wizDone" hidden>
+          <h3>Solicitud preparada</h3>
+          <p>Se ha abierto tu correo con todo lo que nos has contado. Al enviarlo, te llamamos en un día laborable.</p>
+        </div>
+        <div class="wiz__nav">
+          <button class="btn btn--ghost" type="button" id="wizBack" hidden>Atrás</button>
+          <button class="btn btn--main" type="button" id="wizNext">Siguiente <svg class="arr" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
       </form>
     </div>
   </section>
@@ -702,7 +789,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
       <div><h4>Contacto</h4><ul><li><a href="#contacto">Solicitar reunión</a></li><li>Presencial u online</li></ul></div>
     </div>
     <p class="foot__word" aria-hidden="true">EcueStudio</p>
-    <div class="foot__row"><span>© 2026 EcueStudio</span><span>Aviso legal · Privacidad · Cookies</span></div>
+    <div class="foot__row"><span>© 2026 EcueStudio</span><span>SAP y el resto de marcas citadas pertenecen a sus propietarios · Aviso legal · Privacidad · Cookies</span></div>
   </div>
 </footer>
 
@@ -772,14 +859,33 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
   const ks = [...st.querySelectorAll('.k')];
   if (reduce) ks.forEach(k => k.classList.add('lit'));
   else ScrollTrigger.create({ trigger: st, start: 'top 85%', end: 'bottom 45%', onUpdate: s => { const n = Math.round(s.progress * ks.length); ks.forEach((k, i) => k.classList.toggle('lit', i < n)); } });
-  const form = document.getElementById('form');
-  const rules = [['f-n','e-n','Escribe tu nombre.'],['f-c','e-c','Escribe el nombre de la empresa.'],['f-t','e-t','Escribe un teléfono para llamarte.'],['f-m','e-m','Cuéntanos en una frase qué os gustaría mejorar.']];
-  form.addEventListener('submit', e => { e.preventDefault(); let ok = true;
-    rules.forEach(([f, er, msg]) => { const el = document.getElementById(f), v = el.value.trim(); const bad = !v || (f === 'f-t' && v.replace(/\D/g, '').length < 9);
-      el.parentElement.classList.toggle('bad', bad); el.setAttribute('aria-invalid', bad); document.getElementById(er).textContent = bad ? (f === 'f-t' && v ? 'El teléfono necesita al menos 9 cifras.' : msg) : ''; if (bad && ok) { el.focus(); ok = false; } });
-    if (!ok) return; const g = id => document.getElementById(id).value.trim();
-    location.href = 'mailto:hola@ecuestudio.example?subject=' + encodeURIComponent('Reunión: ' + g('f-c')) + '&body=' + encodeURIComponent(`Nombre: ${g('f-n')}\nEmpresa: ${g('f-c')}\nTeléfono: ${g('f-t')}\n\n${g('f-m')}`);
-    document.getElementById('okMsg').style.display = 'block'; });
+  // contact wizard
+  const wiz=document.getElementById('wiz'), panes=[...wiz.querySelectorAll('.wiz__p')], back=document.getElementById('wizBack'), next=document.getElementById('wizNext');
+  let step=0;
+  const vals=n=>[...wiz.querySelectorAll(`input[name="${n}"]:checked`)].map(i=>i.value);
+  const caseList=document.getElementById('caseList');
+  const LBL={mejorar:'Mejorar',hoy:'Hoy usan',sector:'Sector',personas:'Personas',cuando:'Plazo',reunion:'Reunión'};
+  function renderCase(){const rows=Object.keys(LBL).map(k=>[LBL[k],vals(k)]).filter(r=>r[1].length);
+    caseList.innerHTML=rows.length?rows.map(([l,v])=>`<li><span>${l}</span><b>${v.join(', ')}</b></li>`).join(''):'<li class="case__empty">Aún no has elegido nada.</li>';}
+  wiz.addEventListener('change',renderCase);
+  function show(i){step=i;panes.forEach((p,j)=>p.classList.toggle('on',j===i));back.hidden=i===0;
+    next.firstChild.textContent=i===panes.length-1?'Enviar solicitud ':'Siguiente ';
+    document.getElementById('wizStep').textContent=`Paso ${i+1} de ${panes.length}`;document.getElementById('wizBar').style.width=((i+1)/panes.length*100)+'%';
+    const f=panes[i].querySelector('input');if(f&&i>0)f.focus({preventScroll:true});}
+  function check(i){const e=document.getElementById('err'+(i+1));e.textContent='';
+    if(i===0&&!vals('mejorar').length){e.textContent='Elige al menos una opción.';return false}
+    if(i===1&&!vals('hoy').length){e.textContent='Elige al menos una opción.';return false}
+    if(i===2&&(!vals('sector').length||!vals('personas').length)){e.textContent='Indica el sector y el número de personas.';return false}
+    if(i===3){let ok=true;[['f-n','e-n','Escribe tu nombre.'],['f-c','e-c','Escribe el nombre de la empresa.'],['f-t','e-t','Escribe un teléfono para llamarte.'],['f-e','e-e','Escribe un email válido.']].forEach(([f,er,m])=>{const el=document.getElementById(f),v=el.value.trim();
+      const bad=!v||(f==='f-t'&&v.replace(/\D/g,'').length<9)||(f==='f-e'&&!/^\S+@\S+\.\S+$/.test(v));el.parentElement.classList.toggle('bad',bad);el.setAttribute('aria-invalid',bad);document.getElementById(er).textContent=bad?m:'';if(bad&&ok){el.focus();ok=false}});
+      if(ok&&!document.getElementById('f-ok').checked){e.textContent='Marca la casilla para que podamos responderte.';ok=false}return ok}
+    return true}
+  next.addEventListener('click',()=>{if(!check(step))return;if(step<panes.length-1){show(step+1);return}
+    const g=id=>document.getElementById(id).value.trim();
+    const body=[`Nombre: ${g('f-n')}`,`Empresa: ${g('f-c')}`,`Cargo: ${g('f-r')}`,`Teléfono: ${g('f-t')}`,`Email: ${g('f-e')}`,'',...Object.keys(LBL).map(k=>`${LBL[k]}: ${vals(k).join(', ')||'-'}`),'',g('f-m')].join('\n');
+    location.href='mailto:hola@ecuestudio.example?subject='+encodeURIComponent('Solicitud de reunión: '+g('f-c'))+'&body='+encodeURIComponent(body);
+    panes.forEach(p=>p.classList.remove('on'));document.getElementById('wizDone').hidden=false;next.hidden=true;back.hidden=true;document.getElementById('wizBar').style.width='100%';document.getElementById('wizStep').textContent='Listo';});
+  back.addEventListener('click',()=>show(Math.max(0,step-1)));
 })();
 </script>
 
