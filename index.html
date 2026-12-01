@@ -519,6 +519,27 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
 .enc__r{display:flex;justify-content:space-between;padding:8px 12px;border-radius:8px;background:#13251f;border:1px solid var(--line)}
 .enc__r span{color:var(--ink2)}.enc__r b{color:var(--ink);font:650 15px/1 var(--display)}
 @media (max-width:640px){.screen{min-height:0}.pane{position:relative;inset:auto;padding:12px}.split,.split--enc{grid-template-columns:1fr}.mk__kpis b{font-size:17px}.rota__h,.rota__r{grid-template-columns:64px repeat(7,1fr);gap:3px}.mk__bar span:not(.mk__btn){display:none}.map{min-height:200px}}
+
+/* ===== mobile fixes (feedback 1-12) ===== */
+@media (max-width:640px){
+  /* real system: bigger desktop capture (zoomed past its sidebar), phone below and smaller */
+  .browser__screen{aspect-ratio:1/1.02;overflow:hidden}
+  .browser__screen img{width:176%;max-width:none;margin-left:-30%}
+  .phone{position:relative;right:auto;bottom:auto;width:58%;margin:26px auto 0;border-radius:28px;padding:7px}
+  .phone img{border-radius:22px}
+  /* services: cards grow with their content instead of cutting it */
+  #servicios .card__vis:not(.hub){height:auto;margin-top:22px;padding:0 18px 20px}
+  #servicios .card__vis:not(.hub) .ui{position:relative;left:auto!important;right:auto!important;top:auto!important}
+  #servicios .card__vis.hub{height:230px}
+  /* faults example: roomier map and readable KPIs */
+  .mk{padding:12px;gap:10px}
+  .mk__kpis{gap:6px}.mk__kpis div{padding:8px 9px}.mk__kpis small{font-size:10.5px}.mk__kpis b{font-size:16px}
+  .map{min-height:280px}
+  .map svg{inset:0 0 70px 0;height:calc(100% - 70px)}
+  .map__card{bottom:8px}
+  .job small{font-size:12px}
+  .ui__h{gap:12px}.ui__h small{white-space:nowrap;flex:none}
+}
 </style>
 </head>
 <body>
