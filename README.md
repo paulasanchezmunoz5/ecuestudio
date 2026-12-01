@@ -16,7 +16,7 @@ Hecha siguiendo el TikTok de los 8 pasos (referencia de estilo: web cinematográ
 Carpeta `logo/` (nuevo desde 1-12-2026): una «e» de un solo trazo continuo (el proceso sin pasos de más) que acaba en un punto (el resultado) + «EcueStudio» en Bricolage Grotesque. Versiones horizontal y vertical (oscuro/claro), símbolo e icono, en SVG con letras en trazos. Muestra: `logo/index.html`.
 
 ## Para revisar con Nil antes de publicar
-- [ ] Mensaje: «Especialistas en optimizar procesos» + «Sistemas desde cero». ¿Se entiende en 5 segundos?
+- [ ] Mensaje: «Especialistas optimizando procesos» + «Sistemas desde cero». ¿Se entiende en 5 segundos?
 - [ ] Logo (la «e» de un trazo con punto) y nombre EcueStudio.
 - [ ] Textos de servicios, método (Diagnóstico → Propuesta cerrada → Implantación) y compromisos: ¿podemos cumplir todo? (presupuesto cerrado, el sistema es vuestro, interlocutor único, RGPD).
 - [ ] Ejemplos (carnicería, restaurantes, servicio técnico, pastelería): ¿añadir/quitar alguno?

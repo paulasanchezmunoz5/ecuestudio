@@ -10,7 +10,7 @@ ARROW = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><pat
 ICON = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 STEPS = [
-    ("Diagnóstico", "Una videollamada para entender cómo se trabaja hoy: qué pasos hay, quién los hace y dónde se pierde tiempo."),
+    ("Diagnóstico", "Una reunión para entender cómo se trabaja hoy: qué pasos hay, quién los hace y dónde se pierde tiempo."),
     ("Propuesta cerrada", "Alcance, plazo y presupuesto cerrados y por escrito antes de empezar."),
     ("Implantación", "Puesta en marcha, formación al equipo en su puesto de trabajo y ajustes durante las primeras semanas."),
 ]
@@ -20,7 +20,7 @@ PAGES = [
     slug="optimizacion-de-procesos",
     nav="Optimización de procesos",
     title="Optimización de procesos para empresas | EcueStudio",
-    desc="Especialistas en optimización de procesos: analizamos cómo trabaja tu empresa, eliminamos pasos que sobran y creamos el sistema que lo sostiene. Por videollamada, en toda España.",
+    desc="Especialistas optimizando procesos: analizamos cómo trabaja tu empresa, eliminamos pasos que sobran y creamos el sistema que lo sostiene. Trabajamos en toda España.",
     eyebrow="Optimización de procesos",
     h1="Optimización de procesos para empresas",
     lead="Analizamos un proceso de principio a fin (un pedido, un encargo, una incidencia), medimos dónde se pierde el tiempo y lo rediseñamos con menos pasos. Después, si hace falta, creamos el sistema que lo hace funcionar.",
@@ -47,7 +47,7 @@ PAGES = [
          "Muchas veces la mejora más grande no es tecnológica: es dejar de hacer algo dos veces. Por eso empezamos siempre por el proceso."),
     faqs=[
         ("¿Qué es la optimización de procesos?", "Es revisar cómo se hace un trabajo de principio a fin (por ejemplo, desde que entra un pedido hasta que se entrega) y rediseñarlo para que tenga menos pasos, menos errores y menos esperas. El resultado es un proceso más rápido y más fácil de seguir para todo el equipo."),
-        ("¿Por dónde empezamos?", "Por el proceso que más tiempo os quita. En la primera videollamada lo identificamos juntos y decidimos si conviene analizar solo ese o varios a la vez."),
+        ("¿Por dónde empezamos?", "Por el proceso que más tiempo os quita. En la primera reunión lo identificamos juntos y decidimos si conviene analizar solo ese o varios a la vez."),
         ("¿Hace falta cambiar de programa de gestión?", "No. Vuestro ERP o programa de facturación (SAP, A3, Holded…) puede seguir funcionando. Optimizamos el proceso y, si hace falta un sistema nuevo, lo conectamos con lo que ya tenéis."),
         ("¿Cuánto cuesta?", "Depende del número de procesos y de si hay que construir un sistema. Tras la primera reunión os damos un precio cerrado y por escrito."),
     ],
@@ -292,10 +292,10 @@ def footer(prefix="../"):
     links = "".join(f'<li><a href="{prefix}{p["slug"]}/">{e(p["nav"])}</a></li>' for p in PAGES)
     return f'''<footer class="foot"><div class="wrap">
   <div class="foot__cols">
-    <div><a class="brand" href="{prefix}"><img src="{prefix}logo/ecuestudio-logo-oscuro.svg" alt="EcueStudio" width="118" height="28"></a><p>Especialistas en optimización de procesos y en crear sistemas desde cero. Trabajamos en toda España.</p></div>
+    <div><a class="brand" href="{prefix}"><img src="{prefix}logo/ecuestudio-logo-oscuro.svg" alt="EcueStudio" width="118" height="28"></a><p>Especialistas optimizando procesos y creando sistemas desde cero. Trabajamos en toda España.</p></div>
     <div><h4>Soluciones</h4><ul>{links}</ul></div>
     <div><h4>Empresa</h4><ul><li><a href="{prefix}#proceso">Método</a></li><li><a href="{prefix}#ejemplos">Ejemplos</a></li><li><a href="{prefix}#preguntas">Preguntas</a></li></ul></div>
-    <div><h4>Contacto</h4><ul><li><a href="{prefix}#contacto">Solicitar reunión</a></li><li>Por videollamada</li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a href="{prefix}#contacto">Solicitar reunión</a></li></ul></div>
   </div>
   <div class="foot__row"><span>© 2026 EcueStudio</span><span>SAP y el resto de marcas citadas pertenecen a sus propietarios · Aviso legal · Privacidad · Cookies</span></div>
 </div></footer>'''
@@ -379,7 +379,7 @@ def page(p):
   </div></section>
   <section class="cta"><div class="wrap">
     <h2>Hablemos de vuestro proceso</h2>
-    <p>Una videollamada para entender cómo trabajáis hoy. Os decimos qué mejoraríamos y, si tiene sentido, os damos una propuesta cerrada por escrito.</p>
+    <p>Una reunión para entender cómo trabajáis hoy. Os decimos qué mejoraríamos y, si tiene sentido, os damos una propuesta cerrada por escrito.</p>
     <div class="ctas"><a class="btn btn--main" href="../#contacto">Pedir una reunión {ARROW}</a></div>
   </div></section>
   <section class="s"><div class="wrap">

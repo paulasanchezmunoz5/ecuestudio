@@ -1,4 +1,4 @@
-# EcueStudio · web (especialistas en optimización de procesos y sistemas desde cero)
+# EcueStudio · web (especialistas optimizando procesos y creando sistemas desde cero)
 
 ## Cómo diseñar aquí
 Diseña como un **diseñador UI senior de una agencia premiada** (nivel Awwwards / Apple / Linear):
@@ -13,12 +13,12 @@ Diseña como un **diseñador UI senior de una agencia premiada** (nivel Awwwards
 ## Reglas de contenido
 - Sección «Un sistema real»: capturas reales de la herramienta de pedidos tienda→obrador (motor de `productos/pedidos-internos/`, datos de demo en castellano «Horno de Ejemplo» (config generada aparte, sin tocar las demos)). Nunca usar capturas con nombres de negocios reales visitados (Casanovas, Sanmartí…).
 - Feedback 1-12-2026: titular en un solo estilo, sin cápsula arriba, sin dorado; mantener los papeles volando del hero.
-- Mensaje principal: **especialistas en optimizar procesos y en crear sistemas desde cero**. No presentarse como "software a medida para pymes" (hay demasiados).
-- **Todo en castellano, nada en catalán** (la verán empresas de toda España), también nombres de ejemplo y capturas. Reuniones solo por videollamada: no ofrecer visitas presenciales.
+- Mensaje principal: **Especialistas optimizando procesos** (y creando sistemas desde cero). No presentarse como "software a medida para pymes" (hay demasiados).
+- **Todo en castellano, nada en catalán** (la verán empresas de toda España), también nombres de ejemplo y capturas. No mencionar el formato de las reuniones (ni videollamada ni presencial).
 - Copia en castellano, clara, sin palabras huecas ("innovador", "soluciones integrales", "potenciar"...).
 - No inventar clientes, testimonios ni cifras de resultados. Los ejemplos son "ejemplos de lo que construimos".
 - La marca es **EcueStudio** (dominio aún sin comprar). Logo: «e» de un trazo con punto (`logo/`).
-- SEO: las páginas de soluciones salen de `generador/paginas.py` (no tocar sus `index.html` a mano). El titular de la portada sigue siendo «Especialistas en optimización de procesos»; las palabras de búsqueda (CRM a medida, aplicación de pedidos, control de stock…) van en las páginas de soluciones, la sección #soluciones, el título y la descripción.
+- SEO: las páginas de soluciones salen de `generador/paginas.py` (no tocar sus `index.html` a mano). El titular de la portada es «Especialistas optimizando procesos» (exactamente así, decidido por Paula); las palabras de búsqueda (CRM a medida, aplicación de pedidos, control de stock…) van en las páginas de soluciones, la sección #soluciones, el título y la descripción.
 
 ## Técnico
 - Página estática: `index.html` + `vendor/` (three, gsap, lenis descargados). Se ve con servidor local:
