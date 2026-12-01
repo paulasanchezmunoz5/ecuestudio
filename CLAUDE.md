@@ -1,20 +1,22 @@
-# Orquesta Studio · web (especialistas en optimización de procesos y sistemas desde cero)
+# EcueStudio · web (especialistas en optimización de procesos y sistemas desde cero)
 
 ## Cómo diseñar aquí
 Diseña como un **diseñador UI senior de una agencia premiada** (nivel Awwwards / Apple / Linear):
 - Cada pantalla tiene una sola idea y un punto focal claro. Mucho aire, jerarquía evidente.
-- Tipografía con carácter: **Instrument Serif** (títulos, con una palabra en cursiva) + **Inter** (texto). Tono elegante y formal, de despacho de alto nivel.
-- Estética **cinematográfica y oscura**: fondo casi negro, negro, marfil y dorado champán solo en detalles; colores apagados, luz y profundidad. Nada de violeta "de IA".
+- Tipografía con carácter: **Bricolage Grotesque** (títulos, un solo estilo, sin cursivas de adorno) + **Inter** (texto). Tono profesional y con carácter.
+- Estética **cinematográfica y oscura**: fondo verde tinta (#0B1612), marfil (#EEF0E8) y acento verde lima (#C6F36B); nada de dorado, luz y profundidad. Nada de violeta "de IA".
 - El 3D (Three.js) cuenta la historia del negocio: **caos (papel, WhatsApp, Excel) → orden → automatización (engranajes) → conexión (red)**. Nunca 3D decorativo sin significado.
 - Animación con intención: la cámara avanza con el scroll (GSAP ScrollTrigger + Lenis). Hover en todo lo que se pulsa (elevar, brillo, flecha que se mueve). Curvas ease-out, nunca lineales.
 - Rendimiento: 60 fps; en móvil menos objetos y sin bloom; con "reducir movimiento", sin scroll suave ni deriva.
 - Accesible: contraste 4.5:1 en texto, foco visible, textos reales en HTML (el 3D nunca lleva texto que no esté también en la página).
 
 ## Reglas de contenido
+- Sección «Un sistema real»: capturas reales de la herramienta de pedidos tienda→obrador (motor de `productos/pedidos-internos/`, datos de demo «Forn d'Exemple»). Nunca usar capturas con nombres de negocios reales visitados (Casanovas, Sanmartí…).
+- Feedback 1-12-2026: titular en un solo estilo, sin cápsula arriba, sin dorado; mantener los papeles volando del hero.
 - Mensaje principal: **especialistas en optimizar procesos y en crear sistemas desde cero**. No presentarse como "software a medida para pymes" (hay demasiados).
 - Copia en castellano, clara, sin palabras huecas ("innovador", "soluciones integrales", "potenciar"...).
 - No inventar clientes, testimonios ni cifras de resultados. Los ejemplos son "ejemplos de lo que construimos".
-- La marca es **Orquesta Studio** (dominio aún sin comprar).
+- La marca es **EcueStudio** (dominio aún sin comprar).
 
 ## Técnico
 - Página estática: `index.html` + `vendor/` (three, gsap, lenis descargados). Se ve con servidor local:

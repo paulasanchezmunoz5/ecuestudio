@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Orquesta Studio · Especialistas en optimización de procesos</title>
+<title>EcueStudio · Especialistas en optimización de procesos</title>
 <meta name="description" content="Especialistas en optimizar procesos y en crear sistemas desde cero. Analizamos cómo trabaja tu empresa, eliminamos lo que sobra y construimos el sistema que lo hace funcionar.">
-<meta property="og:title" content="Orquesta Studio · Especialistas en optimización de procesos">
+<meta property="og:title" content="EcueStudio · Especialistas en optimización de procesos">
 <meta property="og:description" content="Optimizamos procesos y creamos sistemas desde cero: del papel, el WhatsApp y el Excel a un sistema que funciona solo.">
-<meta name="theme-color" content="#06070a">
+<meta name="theme-color" content="#0b1612">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://paulasanchezmunoz5.github.io/orquesta-studio/og.png">
+<meta property="og:image" content="https://paulasanchezmunoz5.github.io/ecuestudio/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/lenis/lenis.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <style>
@@ -334,6 +334,81 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--ink2)}
 .ok-msg{background:rgba(200,169,106,.1);color:#e2cc98}
 .foot__word{font-family:var(--display);font-weight:400;letter-spacing:-.03em;font-size:clamp(70px,15vw,260px)}
 @media (max-width:640px){.ch__big{font-size:12vw}.hero h1{font-size:13vw}}
+/* ===== EcueStudio · v4 (verde tinta + lima, Bricolage Grotesque) ===== */
+:root{--bg:#0b1612;--card:#10201a;--line:rgba(238,240,232,.09);--line2:rgba(238,240,232,.17);--ink:#eef0e8;--ink2:#c3cbc2;--muted:#8d9a91;
+  --amber:#c6f36b;--amber2:#a8d455;--blue:#7fcfb0;--display:"Bricolage Grotesque",system-ui,sans-serif;--text:"Inter",system-ui,sans-serif}
+html,body{background:var(--bg)}
+::selection{background:#c6f36b;color:#0b1612}
+h1,h2,h3{font-family:var(--display);font-weight:650;letter-spacing:-.025em;line-height:1.02;font-variation-settings:"opsz" 96}
+h1 em,h2 em,h3 em{font-style:normal;color:inherit}
+.brand img{width:auto;height:28px;margin:0}
+.btn{border-radius:8px}
+.btn--main{background:var(--amber);color:#0b1612}
+.btn--main::before{background:#e2ff9a}
+.btn--ghost:hover{border-color:var(--amber)}
+.mmenu a{font:650 38px/1.15 var(--display);letter-spacing:-.03em}
+.hero__line{margin:0 0 22px;font:500 17px/1.4 var(--text);color:var(--ink2);letter-spacing:0;text-transform:none}
+.hero h1{font-size:clamp(48px,7vw,116px);max-width:12ch;font-weight:700;letter-spacing:-.028em;line-height:.98}
+.hero h1 em{color:inherit}
+.ch--hero::before{background:radial-gradient(closest-side,rgba(11,22,18,.8),rgba(11,22,18,.45) 60%,transparent)}
+.ch__num{color:var(--amber);letter-spacing:.14em}
+.ch__big{font-family:var(--display);font-weight:650;letter-spacing:-.028em;font-size:clamp(44px,6.2vw,108px);line-height:.98}
+.s__head h2,.faq h2{font-size:clamp(38px,4.6vw,72px)}
+.contact h2{font-size:clamp(42px,5.4vw,88px)}
+.glow-bg::before{background:radial-gradient(circle,rgba(198,243,107,.10),transparent 65%)}
+.glow-bg::after{background:radial-gradient(circle,rgba(63,138,124,.16),transparent 65%)}
+.card{border-radius:14px;background:var(--card)}
+.card::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(198,243,107,.07),transparent 60%)}
+.card::after{background:radial-gradient(300px circle at var(--mx) var(--my),rgba(198,243,107,.5),transparent 60%)}
+.card__txt h3,.step h3,.cgrid h3{font-family:var(--display);font-weight:600;letter-spacing:-.025em}
+.card__txt h3{font-size:clamp(22px,1.8vw,27px)}
+.step h3{font-size:25px}.cgrid h3{font-size:22px}
+.ui{border-radius:10px;background:#13251f}
+.chk.done i,.sw.on{background:var(--amber);border-color:var(--amber)}
+.chk.done i::after{border-color:#0b1612}
+.bars span:last-child{background:linear-gradient(180deg,#e2ff9a,#a8d455)}
+.big-n{font-family:var(--display);font-weight:650;font-size:42px}
+.note i[style]{background:var(--amber)!important;color:#0b1612!important}
+.pill.ok{background:rgba(198,243,107,.14);color:#dcf7a8}
+.cal span.st{background:var(--amber);color:#0b1612}.cal span.in{background:rgba(198,243,107,.14)}
+.msg.me{background:#1f4a3a}
+.tab{border-radius:12px}
+.tab b{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:-.02em}
+.tab[aria-selected="true"]{border-color:rgba(198,243,107,.5);background:rgba(198,243,107,.05)}
+.screen{border-radius:16px}
+.screen::before{background:radial-gradient(60% 50% at 70% 0%,rgba(63,138,124,.18),transparent 70%),radial-gradient(50% 40% at 10% 100%,rgba(198,243,107,.08),transparent 70%)}
+.stmt p{font-family:var(--display);font-weight:700;font-size:clamp(46px,7vw,116px);letter-spacing:-.03em;line-height:.95}
+.stmt .k.gold{font-style:normal}
+.stmt .k.gold.lit{color:var(--amber)}
+.step .n{font-family:var(--display);font-style:normal;font-weight:700;font-size:60px;color:var(--amber);letter-spacing:-.04em}
+.marq__t span{font-family:var(--display);font-style:normal;font-weight:600;color:var(--muted);letter-spacing:-.025em}
+.marq__t span::after{width:6px;height:6px;background:var(--amber)}
+.form{border-radius:16px;background:#0e1c17}
+.f input,.f textarea{border-radius:8px;background:#0b1612}
+.f input:focus,.f textarea:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(198,243,107,.18)}
+.ok-msg{background:rgba(198,243,107,.1);color:#dcf7a8}
+.foot__word{font-family:var(--display);font-weight:700;letter-spacing:-.05em;font-size:clamp(70px,16vw,270px)}
+/* real system showcase */
+.show{position:relative;padding-right:clamp(0px,9vw,150px);padding-bottom:40px}
+.show__tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:10px;margin-bottom:18px}
+.show__tab{all:unset;cursor:pointer;padding:10px 18px;border-radius:7px;font:500 14px/1 var(--text);color:var(--ink2);transition:background-color .25s,color .25s}
+.show__tab:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.show__tab[aria-selected="true"]{background:var(--amber);color:#0b1612}
+.browser{border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#f6f4ef;box-shadow:0 50px 100px -40px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.3)}
+.browser__bar{display:flex;align-items:center;gap:14px;height:40px;padding:0 14px;background:#e9e7e1;border-bottom:1px solid #d9d6cf}
+.browser__dots{display:flex;gap:6px}.browser__dots i{width:11px;height:11px;border-radius:50%;background:#cfccc4}
+.browser__url{margin:0 auto;font:500 12.5px/1 var(--text);color:#6e6b64;background:#f6f4ef;padding:7px 18px;border-radius:6px}
+.browser__url b{font-weight:600;color:#2b2a27}
+.browser__screen img{display:block;width:100%;height:auto}
+.browser__screen img[hidden]{display:none}
+.phone{position:absolute;right:0;bottom:0;width:clamp(150px,19vw,250px);border-radius:34px;padding:9px;background:#151a18;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(238,240,232,.12)}
+.phone img{display:block;width:100%;height:auto;border-radius:26px}
+.facts{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--line);padding-top:28px}
+.facts b{display:block;font:600 19px/1.2 var(--display);letter-spacing:-.02em;color:var(--ink);margin-bottom:8px}
+.facts span{color:var(--ink2);font-size:15.5px}
+.real__note{margin:28px 0 0;color:var(--muted);font-size:13px}
+@media (max-width:1023px){.facts{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.show{padding-right:0;padding-bottom:0}.phone{position:relative;width:62%;margin:-60px 0 0 auto}.facts{grid-template-columns:1fr}.hero h1{font-size:14vw}.ch__big{font-size:11.5vw}}
 </style>
 </head>
 <body>
@@ -341,16 +416,16 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--ink2)}
 
 <header class="nav" id="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="#top" aria-label="Orquesta Studio, inicio"><img src="logo/orquesta-simbolo.svg" alt="" width="26" height="26">Orquesta<small>studio</small></a>
+    <a class="brand" href="#top" aria-label="EcueStudio, inicio"><img src="logo/ecuestudio-logo-oscuro.svg" alt="EcueStudio" width="150" height="28"></a>
     <nav class="nav__links" aria-label="Principal">
-      <a href="#servicios">Qué hacemos</a><a href="#ejemplos">Ejemplos</a><a href="#proceso">Cómo trabajamos</a><a href="#preguntas">Preguntas</a>
+      <a href="#sistema">Sistema real</a><a href="#servicios">Qué hacemos</a><a href="#ejemplos">Ejemplos</a><a href="#proceso">Cómo trabajamos</a><a href="#preguntas">Preguntas</a>
     </nav>
     <a class="btn btn--main" href="#contacto">Pedir una reunión <svg class="arr" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mmenu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 <div class="mmenu" id="mmenu">
-  <a href="#servicios">Qué hacemos</a><a href="#ejemplos">Ejemplos</a><a href="#proceso">Cómo trabajamos</a><a href="#preguntas">Preguntas</a>
+  <a href="#sistema">Sistema real</a><a href="#servicios">Qué hacemos</a><a href="#ejemplos">Ejemplos</a><a href="#proceso">Cómo trabajamos</a><a href="#preguntas">Preguntas</a>
   <a class="btn btn--main" href="#contacto">Pedir una reunión</a>
 </div>
 
@@ -363,8 +438,8 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--ink2)}
 
       <div class="ch ch--hero hero on" data-a="0" data-b=".1">
         <div class="wrap">
-          <span class="hero__pill">Optimización de procesos · Sistemas desde cero</span>
-          <h1><span class="w"><span style="--i:0">Especialistas</span></span> <span class="w"><span style="--i:1">en</span></span> <span class="w"><span style="--i:2"><em>optimizar</em></span></span> <span class="w"><span style="--i:3">procesos</span></span></h1>
+          <p class="hero__line">Optimización de procesos · Sistemas desde cero</p>
+          <h1><span class="w"><span style="--i:0">Especialistas</span></span> <span class="w"><span style="--i:1">en</span></span> <span class="w"><span style="--i:2">optimizar</span></span> <span class="w"><span style="--i:3">procesos</span></span></h1>
           <p class="lead">Analizamos cómo trabaja tu empresa, eliminamos todo lo que sobra y creamos desde cero el sistema que hace que funcione. Para empresas que han crecido más rápido que sus procesos.</p>
           <div class="hero__ctas">
             <a class="btn btn--main" href="#contacto">Pedir una reunión <svg class="arr" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -376,25 +451,25 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--ink2)}
 
       <div class="ch" data-a=".12" data-b=".3">
         <div class="wrap">
-          <span class="ch__num">El punto de partida</span><h2 class="ch__big">Papel, WhatsApp <em>y Excel</em></h2>
+          <span class="ch__num">El punto de partida</span><h2 class="ch__big">Papel, WhatsApp y Excel</h2>
           <div class="ch__row"><p>Así funcionan hoy muchas pymes: pedidos que llegan en una foto, datos que se copian tres veces y ninguna visibilidad de lo que pasa.</p></div>
         </div>
       </div>
       <div class="ch ch--right" data-a=".34" data-b=".52">
         <div class="wrap">
-          <span class="ch__num">01 — Optimización de procesos</span><h2 class="ch__big">Ordenamos <em>cada proceso</em></h2>
+          <span class="ch__num">01 — Optimización de procesos</span><h2 class="ch__big">Ordenamos cada proceso</h2>
           <div class="ch__row"><p>Documentamos cada proceso de principio a fin, eliminamos los pasos que no aportan y centralizamos la información.</p></div>
         </div>
       </div>
       <div class="ch" data-a=".56" data-b=".74">
         <div class="wrap">
-          <span class="ch__num">02 — Sistemas desde cero</span><h2 class="ch__big">Creamos el sistema <em>desde cero</em></h2>
+          <span class="ch__num">02 — Sistemas desde cero</span><h2 class="ch__big">Creamos el sistema desde cero</h2>
           <div class="ch__row"><p>Diseñamos y construimos un sistema hecho para vuestro proceso, que se encarga solo del trabajo repetitivo: avisos, resúmenes, pedidos a proveedores e informes.</p></div>
         </div>
       </div>
       <div class="ch ch--right" data-a=".78" data-b=".97">
         <div class="wrap">
-          <span class="ch__num">03 — Integración</span><h2 class="ch__big">Conectamos <em>vuestras herramientas</em></h2>
+          <span class="ch__num">03 — Integración</span><h2 class="ch__big">Conectamos vuestras herramientas</h2>
           <div class="ch__row"><p>Con vuestro ERP, Excel, correo, WhatsApp o tienda online. Los datos fluyen entre sistemas sin copiarse a mano.</p></div>
         </div>
       </div>
@@ -409,6 +484,33 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--ink2)}
     </div>
   </section>
 
+
+  <section class="s real" id="sistema" aria-labelledby="re-h">
+    <div class="wrap">
+      <div class="s__head rv"><h2 id="re-h">Un sistema real, diseñado desde cero</h2><p>Pedidos entre tiendas y obrador para una cadena con obrador propio. Analizamos su proceso, lo simplificamos y construimos el sistema que hoy lo hace funcionar en el móvil, la tablet y el ordenador.</p></div>
+      <div class="show rv">
+        <div class="show__tabs" role="tablist" aria-label="Pantallas del sistema">
+          <button class="show__tab" role="tab" aria-selected="true" aria-controls="sh-1" id="sht-1">Obrador</button>
+          <button class="show__tab" role="tab" aria-selected="false" aria-controls="sh-2" id="sht-2" tabindex="-1">Dirección</button>
+        </div>
+        <div class="browser">
+          <div class="browser__bar"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">pedidos.<b>vuestra-empresa</b>.com</span></div>
+          <div class="browser__screen">
+            <img id="sh-1" role="tabpanel" aria-labelledby="sht-1" src="img/sistema-obrador.jpg" alt="Pantalla del obrador: lista de pedidos de cada tienda con su estado y el detalle del pedido seleccionado con el botón Empezar a preparar" width="2400" height="1500" loading="lazy">
+            <img id="sh-2" role="tabpanel" aria-labelledby="sht-2" src="img/sistema-direccio.jpg" alt="Pantalla de dirección: pedidos de hoy, porcentaje servido completo, tiempo medio del obrador y pedidos en directo por estado" width="2400" height="1500" loading="lazy" hidden>
+          </div>
+        </div>
+        <div class="phone"><img src="img/sistema-tienda.jpg" alt="Pantalla de una tienda en el móvil: botón de nuevo pedido y pedidos en curso con su estado" width="647" height="1400" loading="lazy"></div>
+      </div>
+      <ul class="facts rv">
+        <li><b>Pedidos en directo</b><span>Cada tienda pide desde el móvil y el obrador recibe un aviso al momento.</span></li>
+        <li><b>Producción automática</b><span>Suma lo que piden todas las tiendas y dice qué preparar.</span></li>
+        <li><b>Recepción con prueba</b><span>La tienda confirma lo recibido y hace foto del albarán.</span></li>
+        <li><b>Conectado</b><span>Exporta a Excel para el programa de gestión. En catalán y castellano.</span></li>
+      </ul>
+      <p class="real__note">Capturas del sistema con datos de demostración.</p>
+    </div>
+  </section>
   <section class="s" id="servicios" aria-labelledby="sv-h">
     <div class="glow-bg" aria-hidden="true"></div>
     <div class="wrap">
@@ -443,13 +545,13 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--ink2)}
           <div class="card__txt"><h3>Integración con vuestras herramientas</h3><p>Vuestro ERP y vuestros programas se mantienen.</p></div>
           <div class="card__vis hub" aria-hidden="true">
             <svg viewBox="0 0 400 250">
-              <defs><radialGradient id="hg"><stop offset="0" stop-color="#c8a96a" stop-opacity=".5"/><stop offset="1" stop-color="#c8a96a" stop-opacity="0"/></radialGradient></defs>
+              <defs><radialGradient id="hg"><stop offset="0" stop-color="#c6f36b" stop-opacity=".5"/><stop offset="1" stop-color="#c6f36b" stop-opacity="0"/></radialGradient></defs>
               <circle cx="200" cy="120" r="90" fill="url(#hg)"/>
               <g stroke="rgba(255,255,255,.14)" stroke-width="1.2" fill="none">
                 <path id="h1p" d="M200 120 L80 50"/><path id="h2p" d="M200 120 L320 50"/><path id="h3p" d="M200 120 L60 160"/><path id="h4p" d="M200 120 L340 160"/><path id="h5p" d="M200 120 L140 225"/><path id="h6p" d="M200 120 L260 225"/>
               </g>
-              <g fill="#c8a96a"><circle r="3"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#h1p"/></animateMotion></circle><circle r="3"><animateMotion dur="2.6s" begin=".9s" repeatCount="indefinite"><mpath href="#h4p"/></animateMotion></circle><circle r="3"><animateMotion dur="2.6s" begin="1.7s" repeatCount="indefinite"><mpath href="#h5p"/></animateMotion></circle></g>
-              <rect x="172" y="92" width="56" height="56" rx="6" fill="#0a0a0b" stroke="rgba(200,169,106,.5)"/><image href="logo/orquesta-simbolo.svg" x="180" y="100" width="40" height="40"/>
+              <g fill="#c6f36b"><circle r="3"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#h1p"/></animateMotion></circle><circle r="3"><animateMotion dur="2.6s" begin=".9s" repeatCount="indefinite"><mpath href="#h4p"/></animateMotion></circle><circle r="3"><animateMotion dur="2.6s" begin="1.7s" repeatCount="indefinite"><mpath href="#h5p"/></animateMotion></circle></g>
+              <rect x="172" y="92" width="56" height="56" rx="6" fill="#0a0a0b" stroke="rgba(198,243,107,.5)"/><image href="logo/ecuestudio-simbolo.svg" x="180" y="100" width="40" height="40"/>
               <g><rect x="56" y="30" width="48" height="40" rx="10" fill="#141821" stroke="rgba(255,255,255,.16)"/><image href="assets/icons/google-sheets.svg" x="68" y="38" width="24" height="24"/></g>
               <g><rect x="296" y="30" width="48" height="40" rx="10" fill="#141821" stroke="rgba(255,255,255,.16)"/><image href="assets/icons/whatsapp.svg" x="308" y="38" width="24" height="24"/></g>
               <g><rect x="36" y="140" width="48" height="40" rx="10" fill="#141821" stroke="rgba(255,255,255,.16)"/><image href="assets/icons/gmail.svg" x="48" y="148" width="24" height="24"/></g>
@@ -485,7 +587,7 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--ink2)}
 
   <section class="s" id="ejemplos" aria-labelledby="ej-h" style="padding-top:40px">
     <div class="wrap">
-      <div class="s__head rv"><h2 id="ej-h">Ejemplos de lo que construimos</h2><p>Cada empresa tiene su proceso. Estos son algunos de los sistemas que podemos hacer.</p></div>
+      <div class="s__head rv"><h2 id="ej-h">Más sistemas que podemos construir</h2><p>Cada empresa tiene su proceso. Estos son ejemplos de otros sistemas que diseñamos desde cero.</p></div>
       <div class="ex">
         <div class="tabs rv" role="tablist" aria-label="Ejemplos">
           <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1"><b>Pedidos tienda → obrador <small>Carnicería</small></b><p>Las tiendas piden desde el móvil, el obrador recibe un aviso y ve lo que tiene que producir sumando todas las tiendas.</p></button>
@@ -594,13 +696,13 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--ink2)}
 <footer class="foot">
   <div class="wrap">
     <div class="foot__cols">
-      <div><a class="brand" href="#top"><img src="logo/orquesta-simbolo.svg" alt="" width="26" height="26">Orquesta<small>studio</small></a><p>Especialistas en optimización de procesos y en crear sistemas desde cero. Trabajamos en toda España.</p></div>
+      <div><a class="brand" href="#top"><img src="logo/ecuestudio-logo-oscuro.svg" alt="EcueStudio" width="150" height="28"></a><p>Especialistas en optimización de procesos y en crear sistemas desde cero. Trabajamos en toda España.</p></div>
       <div><h4>Servicios</h4><ul><li><a href="#servicios">Optimización de procesos</a></li><li><a href="#servicios">Sistemas desde cero</a></li><li><a href="#servicios">Integraciones</a></li></ul></div>
       <div><h4>Empresa</h4><ul><li><a href="#proceso">Método</a></li><li><a href="#ejemplos">Ejemplos</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
       <div><h4>Contacto</h4><ul><li><a href="#contacto">Solicitar reunión</a></li><li>Presencial u online</li></ul></div>
     </div>
-    <p class="foot__word" aria-hidden="true">Orquesta Studio</p>
-    <div class="foot__row"><span>© 2026 Orquesta Studio</span><span>Aviso legal · Privacidad · Cookies</span></div>
+    <p class="foot__word" aria-hidden="true">EcueStudio</p>
+    <div class="foot__row"><span>© 2026 EcueStudio</span><span>Aviso legal · Privacidad · Cookies</span></div>
   </div>
 </footer>
 
@@ -658,9 +760,13 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--ink2)}
     setInterval(() => { if (k >= items.length) { k = 2; items.slice(2).forEach(i => i.classList.remove('done')); } else items[k++].classList.add('done'); n.textContent = k + ' de 5'; }, 1400);
     const sw = document.querySelector('#tgTurnos .sw'); setInterval(() => sw.classList.toggle('on'), 2200);
   }
-  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
   const sel = t => tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on', on); });
   tabs.forEach((t, i) => { t.addEventListener('click', () => sel(t)); t.addEventListener('keydown', e => { const d = /ArrowDown|ArrowRight/.test(e.key) ? 1 : /ArrowUp|ArrowLeft/.test(e.key) ? -1 : 0; if (d) { e.preventDefault(); const j = (i + d + tabs.length) % tabs.length; tabs[j].focus(); sel(tabs[j]); } }); });
+
+  const stabs=[...document.querySelectorAll('.show__tab')];
+  stabs.forEach((t,i)=>{t.addEventListener('click',()=>{stabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});});
+    t.addEventListener('keydown',e=>{const d=/ArrowRight/.test(e.key)?1:/ArrowLeft/.test(e.key)?-1:0;if(d){const j=(i+d+stabs.length)%stabs.length;stabs[j].focus();stabs[j].click();}});});
   const st = document.getElementById('stmt');
   st.innerHTML = st.textContent.split(' ').map((w, i) => `<span class="k${i >= 2 ? ' gold' : ''}">${w}</span>`).join(' ');
   const ks = [...st.querySelectorAll('.k')];
@@ -672,7 +778,7 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--ink2)}
     rules.forEach(([f, er, msg]) => { const el = document.getElementById(f), v = el.value.trim(); const bad = !v || (f === 'f-t' && v.replace(/\D/g, '').length < 9);
       el.parentElement.classList.toggle('bad', bad); el.setAttribute('aria-invalid', bad); document.getElementById(er).textContent = bad ? (f === 'f-t' && v ? 'El teléfono necesita al menos 9 cifras.' : msg) : ''; if (bad && ok) { el.focus(); ok = false; } });
     if (!ok) return; const g = id => document.getElementById(id).value.trim();
-    location.href = 'mailto:hola@orquestastudio.example?subject=' + encodeURIComponent('Reunión: ' + g('f-c')) + '&body=' + encodeURIComponent(`Nombre: ${g('f-n')}\nEmpresa: ${g('f-c')}\nTeléfono: ${g('f-t')}\n\n${g('f-m')}`);
+    location.href = 'mailto:hola@ecuestudio.example?subject=' + encodeURIComponent('Reunión: ' + g('f-c')) + '&body=' + encodeURIComponent(`Nombre: ${g('f-n')}\nEmpresa: ${g('f-c')}\nTeléfono: ${g('f-t')}\n\n${g('f-m')}`);
     document.getElementById('okMsg').style.display = 'block'; });
 })();
 </script>
@@ -715,11 +821,11 @@ const skyMat = new THREE.ShaderMaterial({
 });
 const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), skyMat); sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
 const PAL = [
-  ['#09090b', '#17140f', '#8a6a3c', .1],
-  ['#08080a', '#16100f', '#7a3e34', .22],
-  ['#07090e', '#0d1422', '#3c5a8a', .42],
-  ['#0a0907', '#17120a', '#9a7a44', .34],
-  ['#06080b', '#0c1420', '#4a7a96', .48],
+  ['#08120f', '#0f2019', '#3f6b45', .1],
+  ['#0a110e', '#1a1a12', '#6b5a2e', .22],
+  ['#07110f', '#0b1d1a', '#2f7a64', .42],
+  ['#09110d', '#132017', '#6f8f3a', .34],
+  ['#06100e', '#0a1c1c', '#3f8a7c', .48],
 ];
 const cA = new THREE.Color(), cB = new THREE.Color();
 function skyAt(p) {
@@ -769,7 +875,7 @@ const sheetT = [0, 1, 2, 3].map(() => tex((g, w, h) => {
 const N = mobile ? 54 : 108;
 const kinds = [{ t: paperT, w: .62, h: .47 }, { t: postT, w: .44, h: .44 }, { t: chatT, w: .6, h: .33 }, { t: sheetT, w: .64, h: .47 }];
 const meshes = [];
-kinds.forEach(k => k.t.forEach(t => meshes.push({ geo: new THREE.PlaneGeometry(k.w, k.h), mat: new THREE.MeshStandardMaterial({ map: t, color: 0x9a978f, roughness: .85, metalness: 0, envMapIntensity: .25, side: THREE.DoubleSide, emissive: new THREE.Color(0xc8a96a), emissiveIntensity: 0 }), list: [] })));
+kinds.forEach(k => k.t.forEach(t => meshes.push({ geo: new THREE.PlaneGeometry(k.w, k.h), mat: new THREE.MeshStandardMaterial({ map: t, color: 0x9a978f, roughness: .85, metalness: 0, envMapIntensity: .25, side: THREE.DoubleSide, emissive: new THREE.Color(0xc6f36b), emissiveIntensity: 0 }), list: [] })));
 const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
 for (let i = 0; i < N; i++) meshes[i % meshes.length].list.push(i);
 const COLS = mobile ? 8 : 12, ROWS = Math.ceil(N / COLS), CW = .72, CH = .54;
@@ -786,7 +892,7 @@ meshes.forEach((m, mi) => m.list.forEach((id, li) => {
     at: rnd() * .5, ph: rnd() * 6.28 });
 }));
 const frameW = COLS * CW + .5, frameH = ROWS * CH + .5;
-const frameMat = new THREE.MeshBasicMaterial({ color: 0xc8a96a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+const frameMat = new THREE.MeshBasicMaterial({ color: 0xc6f36b, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
 const frameG = new THREE.Group();
 [[0, frameH / 2, frameW, .025], [0, -frameH / 2, frameW, .025], [frameW / 2, 0, .025, frameH], [-frameW / 2, 0, .025, frameH]].forEach(([x, y, w, h]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), frameMat); m.position.set(x, y, -.05); frameG.add(m); });
 const panel = new THREE.Mesh(new THREE.PlaneGeometry(frameW, frameH), new THREE.MeshBasicMaterial({ color: 0x0d1a3a, transparent: true, opacity: 0, depthWrite: false }));
@@ -804,9 +910,9 @@ function gearShape(R, teeth, depth = .16, hole = .22) {
   for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2, w = new THREE.Path(); w.absarc(Math.cos(a) * R * .58, Math.sin(a) * R * .58, R * .17, 0, Math.PI * 2, true); s.holes.push(w); }
   return s;
 }
-const gold = new THREE.MeshStandardMaterial({ color: 0xc8923a, metalness: 1, roughness: .32 });
-const steel = new THREE.MeshStandardMaterial({ color: 0x6c7078, metalness: 1, roughness: .34 });
-const copper = new THREE.MeshStandardMaterial({ color: 0x6f6a62, metalness: 1, roughness: .35 });
+const gold = new THREE.MeshStandardMaterial({ color: 0x9fca52, metalness: .75, roughness: .3 });
+const steel = new THREE.MeshStandardMaterial({ color: 0x8c9892, metalness: 1, roughness: .34 });
+const copper = new THREE.MeshStandardMaterial({ color: 0x2f5a47, metalness: .9, roughness: .32 });
 const gears = new THREE.Group(); gears.position.set(0, 0, -16);
 const gdef = [[1.6, 32, 0, 0, 0, gold, 1], [.9, 18, 2.43, .35, .15, steel, -1], [1.1, 22, -2.6, -.6, -.1, copper, -1], [.6, 12, 3.3, 1.55, .3, gold, 1], [1.3, 26, -1.2, 2.55, -.35, steel, 1], [.75, 15, 1.1, -2.25, .25, gold, 1]];
 const gearMeshes = gdef.map(([R, t, x, y, z, m, d]) => {
@@ -818,7 +924,7 @@ gears.rotation.set(-.25, .35, 0); scene.add(gears);
 /* network */
 const net = new THREE.Group(); net.position.set(0, 0, -32);
 const NN = mobile ? 70 : 140, nodes = [], m4 = new THREE.Matrix4();
-const nodeIM = new THREE.InstancedMesh(new THREE.SphereGeometry(.045, 12, 12), new THREE.MeshBasicMaterial({ color: 0xe8e2d4 }), NN); net.add(nodeIM);
+const nodeIM = new THREE.InstancedMesh(new THREE.SphereGeometry(.045, 12, 12), new THREE.MeshBasicMaterial({ color: 0xe6efe6 }), NN); net.add(nodeIM);
 for (let i = 0; i < NN; i++) {
   const th = rnd() * Math.PI * 2, ph = Math.acos(2 * rnd() - 1), r = 3.2 + (rnd() - .5) * .5;
   const v = new THREE.Vector3(r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th));
@@ -827,11 +933,11 @@ for (let i = 0; i < NN; i++) {
 const seg = [];
 for (let i = 0; i < NN; i++) for (let j = i + 1; j < NN; j++) if (nodes[i].distanceTo(nodes[j]) < 1.15) seg.push(nodes[i].x, nodes[i].y, nodes[i].z, nodes[j].x, nodes[j].y, nodes[j].z);
 const lineGeo = new THREE.BufferGeometry(); lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3));
-const lineMat = new THREE.LineBasicMaterial({ color: 0x9fb8c8, transparent: true, opacity: .28, blending: THREE.AdditiveBlending, depthWrite: false });
+const lineMat = new THREE.LineBasicMaterial({ color: 0x8fd9b0, transparent: true, opacity: .28, blending: THREE.AdditiveBlending, depthWrite: false });
 net.add(new THREE.LineSegments(lineGeo, lineMat));
-const core = new THREE.Mesh(new THREE.IcosahedronGeometry(.9, 2), new THREE.MeshStandardMaterial({ color: 0xc8a96a, emissive: 0x8a6a3c, emissiveIntensity: 1, metalness: .8, roughness: .3, flatShading: true }));
+const core = new THREE.Mesh(new THREE.IcosahedronGeometry(.9, 2), new THREE.MeshStandardMaterial({ color: 0xc6f36b, emissive: 0x6f9a2a, emissiveIntensity: 1, metalness: .4, roughness: .35, flatShading: true }));
 net.add(core);
-const PULSES = mobile ? 24 : 60, pulseIM = new THREE.InstancedMesh(new THREE.SphereGeometry(.035, 8, 8), new THREE.MeshBasicMaterial({ color: 0xe9d2a0 }), PULSES);
+const PULSES = mobile ? 24 : 60, pulseIM = new THREE.InstancedMesh(new THREE.SphereGeometry(.035, 8, 8), new THREE.MeshBasicMaterial({ color: 0xd8f7a0 }), PULSES);
 const pulses = Array.from({ length: PULSES }, () => ({ e: Math.floor(rnd() * (seg.length / 6)), o: rnd(), s: .3 + rnd() * .6 }));
 net.add(pulseIM); scene.add(net);
 
@@ -839,7 +945,7 @@ net.add(pulseIM); scene.add(net);
 const DUST = mobile ? 600 : 1800, dpos = new Float32Array(DUST * 3);
 for (let i = 0; i < DUST; i++) { dpos[i * 3] = (rnd() - .5) * 30; dpos[i * 3 + 1] = (rnd() - .5) * 18; dpos[i * 3 + 2] = 12 - rnd() * 52; }
 const dGeo = new THREE.BufferGeometry(); dGeo.setAttribute('position', new THREE.BufferAttribute(dpos, 3));
-const dust = new THREE.Points(dGeo, new THREE.PointsMaterial({ color: 0xe8e2d4, size: .025, transparent: true, opacity: .35, blending: THREE.AdditiveBlending, depthWrite: false }));
+const dust = new THREE.Points(dGeo, new THREE.PointsMaterial({ color: 0xdfeee2, size: .025, transparent: true, opacity: .35, blending: THREE.AdditiveBlending, depthWrite: false }));
 scene.add(dust);
 
 /* camera path */
