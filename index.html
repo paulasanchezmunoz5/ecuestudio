@@ -454,6 +454,71 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
 .wiz__done h3{font:650 30px/1.1 var(--display);letter-spacing:-.025em;margin-bottom:10px}.wiz__done p{color:var(--ink2);margin:0}
 @media (max-width:1023px){.contact2{grid-template-columns:1fr}.case{display:none}}
 @media (max-width:640px){.grid2{grid-template-columns:1fr}.chip span{font-size:14.5px}}
+
+/* rich example mockups */
+.screen{aspect-ratio:auto;min-height:660px}
+.pane{inset:clamp(14px,2.4vw,28px)}
+.tab__ok{list-style:none;margin:0;padding:0;max-height:0;overflow:hidden;opacity:0;display:grid;gap:6px;transition:max-height .5s var(--ease),opacity .4s,margin .4s}
+.tab__ok li{display:flex;gap:8px;align-items:center;font-size:14.5px;color:var(--ink)}
+.tab__ok li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:rgba(198,243,107,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' fill='none' stroke='%23c6f36b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.tab[aria-selected="true"] .tab__ok{max-height:120px;opacity:1;margin-top:14px}
+.mk{height:100%;display:flex;flex-direction:column;gap:12px;background:#0f1d18;border:1px solid var(--line2);border-radius:12px;padding:14px;font-size:13px;color:var(--ink2);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.mk__bar{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mk__bar b{color:var(--ink);font:650 15px/1 var(--display)}.mk__bar span{color:var(--muted);font-size:12.5px}
+.mk__dots{display:flex;gap:5px;margin-right:4px}.mk__dots i{width:9px;height:9px;border-radius:50%;background:#2a3a33}
+.mk__sp{flex:1}
+.mk__btn{background:var(--amber);color:#0b1612!important;font:600 12px/1 var(--text)!important;padding:8px 12px;border-radius:7px;white-space:nowrap}
+.mk__btn--s{padding:7px 10px}
+.mk__kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mk__kpis div{background:#13251f;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.mk__kpis small{display:block;color:var(--muted);font-size:11.5px}
+.mk__kpis b{font:650 22px/1.2 var(--display);color:var(--ink);letter-spacing:-.02em}
+.mk__alert{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;background:rgba(255,138,122,.08);border:1px solid rgba(255,138,122,.28);font-size:12.5px;line-height:1.45}
+.mk__alert b{color:var(--ink);font-weight:600}
+.mk__alert .dot{width:8px;height:8px;border-radius:50%;background:#ff8a7a;flex:none}
+.mk__alert.ok{background:rgba(198,243,107,.06);border-color:rgba(198,243,107,.28)}.mk__alert.ok .dot{background:var(--amber)}
+.rota{display:grid;gap:6px;flex:1}
+.rota__h,.rota__r{display:grid;grid-template-columns:86px repeat(7,1fr);gap:5px;align-items:center}
+.rota__h span{text-align:center;font-size:11.5px;color:var(--muted)}
+.rota__r>span{color:var(--ink);font-weight:500;font-size:12.5px;line-height:1.15}.rota__r small{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.rota__r i{height:30px;border-radius:6px;background:rgba(238,240,232,.04);display:grid;place-items:center;font:600 11px/1 var(--text);font-style:normal;color:#0b1612}
+.rota__r i.m{background:#c6f36b}.rota__r i.t{background:#7fcfb0}.rota__r i.n{background:#3f6b5c;color:var(--ink)}
+.rota__r i.x{background:transparent;border:1.5px dashed #ff8a7a;color:#ff8a7a}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}
+.jobs{display:grid;gap:8px;align-content:start}
+.job{background:#13251f;border:1px solid var(--line);border-radius:9px;padding:10px 12px;display:grid;gap:3px}
+.job b{color:var(--ink);font-weight:600}.job small{color:var(--muted);font-size:11.5px}
+.job.hot{border-color:rgba(255,138,122,.35)}
+.pr{justify-self:start;font:600 10.5px/1 var(--text);padding:4px 7px;border-radius:5px;background:rgba(255,138,122,.16);color:#ffb4a8}
+.pr--m{background:rgba(233,211,138,.16);color:#ecdca2}.pr--l{background:rgba(127,207,176,.16);color:#a9e3cc}
+.map{position:relative;border-radius:10px;overflow:hidden;background:#0c1814;border:1px solid var(--line);min-height:220px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map__card{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(15,29,24,.92);border:1px solid var(--line2);border-radius:8px;padding:9px 11px;display:grid;gap:2px}
+.map__card b{color:var(--ink);font-weight:600}.map__card small{color:var(--muted);font-size:11.5px}
+.stock{display:grid;gap:6px;flex:1;align-content:start}
+.stock__h,.stock__r{display:grid;grid-template-columns:1.3fr 1.2fr 70px;gap:12px;align-items:center}
+.stock__h span{font-size:11.5px;color:var(--muted)}
+.stock__r{background:#13251f;border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+.stock__r>span:first-child{color:var(--ink);font-weight:500}.stock__r small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+.stock__r>span:last-child{text-align:right;color:var(--ink2)}
+.stock__r.low>span:last-child{color:#ffb4a8;font-weight:600}
+.sbar{position:relative;height:8px;border-radius:8px;background:rgba(238,240,232,.07)}
+.sbar i{position:absolute;inset:0 auto 0 0;width:calc(var(--v)*100%);border-radius:8px;background:#7fcfb0}
+.stock__r.low .sbar i{background:#ff8a7a}
+.sbar em{position:absolute;top:-4px;bottom:-4px;left:calc(var(--m)*100%);width:2px;background:var(--ink2);opacity:.6}
+.split--enc{grid-template-columns:1.05fr 1fr}
+.wa{background:#0c1814;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.wa__h{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}.wa__h b{color:var(--ink);font-weight:600}.wa__h small{margin-left:auto;color:var(--muted);font-size:11px}
+.wa .msg{margin:0;max-width:88%;font-size:12.5px;line-height:1.45;padding:8px 11px}
+.wa .msg.me{margin-left:auto}
+.enc{display:grid;gap:7px;align-content:start}
+.enc__card{background:#13251f;border:1px solid rgba(198,243,107,.35);border-radius:9px;padding:11px 12px;display:grid;gap:4px}
+.enc__t{display:flex;justify-content:space-between;gap:8px;align-items:center}.enc__t b{color:var(--ink);font-weight:600}
+.enc__card small{color:var(--muted);font-size:11.5px}
+.enc__h{margin:8px 0 2px;font:600 11.5px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.enc__r{display:flex;justify-content:space-between;padding:8px 12px;border-radius:8px;background:#13251f;border:1px solid var(--line)}
+.enc__r span{color:var(--ink2)}.enc__r b{color:var(--ink);font:650 15px/1 var(--display)}
+@media (max-width:640px){.screen{min-height:0}.pane{position:relative;inset:auto;padding:12px}.split,.split--enc{grid-template-columns:1fr}.mk__kpis b{font-size:17px}.rota__h,.rota__r{grid-template-columns:64px repeat(7,1fr);gap:3px}.mk__bar span:not(.mk__btn){display:none}.map{min-height:200px}}
 </style>
 </head>
 <body>
@@ -551,7 +616,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
         <li><b>Pedidos en directo</b><span>Cada tienda pide desde el móvil y el obrador recibe un aviso al momento.</span></li>
         <li><b>Producción automática</b><span>Suma lo que piden todas las tiendas y dice qué preparar.</span></li>
         <li><b>Recepción con prueba</b><span>La tienda confirma lo recibido y hace foto del albarán.</span></li>
-        <li><b>Conectado</b><span>Exporta a Excel para el programa de gestión. En catalán y castellano.</span></li>
+        <li><b>Conectado</b><span>Exporta a Excel para el programa de gestión, con los códigos que pida.</span></li>
       </ul>
       <p class="real__note">Capturas del sistema con datos de demostración.</p>
     </div>
@@ -632,44 +697,88 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
 
   <section class="s" id="ejemplos" aria-labelledby="ej-h" style="padding-top:40px">
     <div class="wrap">
-      <div class="s__head rv"><h2 id="ej-h">Más sistemas que podemos construir</h2><p>Cada empresa tiene su proceso. Estos son ejemplos de otros sistemas que diseñamos desde cero.</p></div>
+      <div class="s__head rv"><h2 id="ej-h">Más sistemas que podemos construir</h2><p>Cada empresa tiene su proceso. Estos son ejemplos de otros sistemas que diseñamos desde cero, con lo que resuelven en el día a día.</p></div>
       <div class="ex">
         <div class="tabs rv" role="tablist" aria-label="Ejemplos">
-          <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1"><b>Pedidos tienda → obrador <small>Carnicería</small></b><p>Las tiendas piden desde el móvil, el obrador recibe un aviso y ve lo que tiene que producir sumando todas las tiendas.</p></button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1"><b>Turnos de personal <small>Restaurantes</small></b><p>Cada encargado ve su cuadrante, los cambios se piden desde el móvil y nadie hace el horario a mano.</p></button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1"><b>Avisos y averías <small>Servicio técnico</small></b><p>Cada aviso entra con su prioridad, se asigna al técnico más cercano y el cliente recibe un mensaje cuando sale hacia allí.</p></button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1"><b>Encargos por WhatsApp <small>Pastelería</small></b><p>Los encargos quedan apuntados con fecha, nombre y pago, en lugar de en una libreta junto a la caja.</p></button>
+          <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1"><b>Turnos de personal <small>Restaurantes</small></b><p>Un grupo de restaurantes con tres locales. El cuadrante se hace en minutos, los cambios se piden desde el móvil y el sistema avisa si falta alguien.</p><ul class="tab__ok"><li>Cuadrante semanal por local</li><li>Avisos de huecos sin cubrir</li><li>Horas y coste de personal al día</li></ul></button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1"><b>Avisos y averías <small>Servicio técnico</small></b><p>Un servicio técnico con doce técnicos en la calle. Cada aviso entra con su prioridad, se asigna al técnico más cercano y el cliente sabe cuándo llega.</p><ul class="tab__ok"><li>Prioridad y plazo de cada aviso</li><li>Técnicos en el mapa</li><li>Mensaje al cliente al salir</li></ul></button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1"><b>Stock y compras <small>Distribuidora</small></b><p>Una distribuidora de bebidas. El almacén sabe qué queda de cada producto y el sistema prepara solo el pedido a cada proveedor antes de quedarse sin.</p><ul class="tab__ok"><li>Stock frente a mínimos</li><li>Días de cobertura por producto</li><li>Pedido al proveedor en un clic</li></ul></button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1"><b>Encargos de clientes <small>Pastelería</small></b><p>Una pastelería con obrador. Los encargos que llegan por WhatsApp quedan apuntados con fecha, señal pagada y lo que hay que producir cada día.</p><ul class="tab__ok"><li>Encargo creado desde el chat</li><li>Señal pagada con enlace</li><li>Producción del día preparada</li></ul></button>
         </div>
         <div class="screen rv">
           <div class="pane on" id="p1" role="tabpanel" aria-labelledby="t1">
-            <div class="ui"><div class="ui__h">Obrador · Pedidos de hoy <small>4 tiendas</small></div>
-              <div class="row"><span><b>Tienda Centro</b><small>12 líneas · carré sin filete</small></span><span class="pill warn">Preparando</span><small>07:52</small></div>
-              <div class="row"><span><b>Tienda Mercado</b><small>14 líneas</small></span><span class="pill">Nuevo</span><small>08:31</small></div>
-              <div class="row"><span><b>Tienda Estación</b><small>Falta: hamburguesa</small></span><span class="pill warn">Parcial</span><small>07:20</small></div>
-              <div class="row"><span><b>Tienda Plaza</b><small>11 líneas · albarán con foto</small></span><span class="pill ok">Enviado</span><small>07:05</small></div>
-              <div class="row"><span><b>Producción de hoy</b><small>Costilla 38 kg · Hamburguesa 140 ud</small></span><span class="pill ok">Resumen</span><small>auto</small></div>
+            <div class="mk">
+              <div class="mk__bar"><span class="mk__dots"><i></i><i></i><i></i></span><b>Turnos</b><span>Local Centro · Semana 49</span><span class="mk__sp"></span><span class="mk__btn">Publicar cuadrante</span></div>
+              <div class="mk__kpis"><div><small>Horas planificadas</small><b>412 h</b></div><div><small>Coste de personal</small><b>4.180 €</b></div><div><small>Cambios pendientes</small><b>2</b></div></div>
+              <div class="rota">
+                <div class="rota__h"><span></span><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+                <div class="rota__r"><span>Pablo<small>Cocina</small></span><i class="m">M</i><i class="m">M</i><i></i><i class="t">T</i><i class="t">T</i><i class="n">N</i><i class="n">N</i></div>
+                <div class="rota__r"><span>Laura<small>Sala</small></span><i class="t">T</i><i class="t">T</i><i class="t">T</i><i></i><i class="m">M</i><i class="x">?</i><i class="m">M</i></div>
+                <div class="rota__r"><span>Iván<small>Cocina</small></span><i></i><i class="n">N</i><i class="n">N</i><i class="n">N</i><i class="m">M</i><i class="m">M</i><i></i></div>
+                <div class="rota__r"><span>Lucía<small>Sala</small></span><i class="m">M</i><i></i><i class="m">M</i><i class="m">M</i><i class="t">T</i><i class="t">T</i><i class="t">T</i></div>
+                <div class="rota__r"><span>Sergio<small>Barra</small></span><i class="t">T</i><i class="t">T</i><i></i><i class="t">T</i><i class="n">N</i><i class="n">N</i><i></i></div>
+              </div>
+              <div class="mk__alert"><span class="dot"></span><span><b>Sábado noche: falta una persona en sala.</b> Laura ha pedido el día libre. Sugerencia: Lucía, con 28 h esta semana.</span><span class="mk__btn mk__btn--s">Asignar</span></div>
             </div>
           </div>
           <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2">
-            <div class="ui"><div class="ui__h">Diciembre · Local Gràcia <small>Cocina</small></div>
-              <div class="cal"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span class="st">8</span><span class="in">9</span><span class="in">10</span><span class="in">11</span><span class="st">12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span></div>
-              <div class="row"><span><b>Pau y Laia</b><small>8 dic · 12:00 a 16:30</small></span><span class="pill">Turno</span><small></small></div>
-              <div class="row"><span><b>Iván cubre a Laia</b><small>12 dic · noche</small></span><span class="pill ok">Aceptado</span><small></small></div>
+            <div class="mk">
+              <div class="mk__bar"><span class="mk__dots"><i></i><i></i><i></i></span><b>Avisos</b><span>Hoy · 12 técnicos en ruta</span><span class="mk__sp"></span><span class="mk__btn">Nuevo aviso</span></div>
+              <div class="mk__kpis"><div><small>Abiertos</small><b>8</b></div><div><small>Urgentes</small><b>3</b></div><div><small>Respuesta media</small><b>42 min</b></div></div>
+              <div class="split">
+                <div class="jobs">
+                  <div class="job hot"><span class="pr">Urgente</span><b>Farmacia del Carmen</b><small>Cámara de frío · vence en 1 h 18 min</small></div>
+                  <div class="job hot"><span class="pr">Urgente</span><b>Clínica Norte</b><small>Caldera sin presión · vence en 2 h 05 min</small></div>
+                  <div class="job"><span class="pr pr--m">Media</span><b>Hotel Central</b><small>Aire de la sala 2 · Marcos en camino</small></div>
+                  <div class="job"><span class="pr pr--l">Baja</span><b>Gimnasio Mar</b><small>Revisión anual · mañana 9:00</small></div>
+                </div>
+                <div class="map" aria-hidden="true">
+                  <svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice"><g stroke="rgba(238,240,232,.08)" stroke-width="7" fill="none"><path d="M-10 60 L320 90"/><path d="M-10 170 L320 140"/><path d="M80 -10 L110 270"/><path d="M210 -10 L190 270"/><path d="M-10 240 L140 120 L320 20"/></g>
+                  <path d="M60 205 C 110 170, 150 160, 196 112" stroke="#c6f36b" stroke-width="2.5" stroke-dasharray="5 5" fill="none"/>
+                  <g><circle cx="196" cy="112" r="9" fill="#ff8a7a"/><circle cx="196" cy="112" r="16" fill="none" stroke="#ff8a7a" stroke-opacity=".4"/></g>
+                  <circle cx="92" cy="58" r="7" fill="#ff8a7a"/><circle cx="250" cy="200" r="6" fill="#e9d38a"/>
+                  <g><circle cx="60" cy="205" r="11" fill="#c6f36b"/><text x="60" y="209" text-anchor="middle" font-size="10" font-weight="700" fill="#0b1612" font-family="Inter,sans-serif">M</text></g>
+                  <g><circle cx="150" cy="40" r="11" fill="#7fcfb0"/><text x="150" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#0b1612" font-family="Inter,sans-serif">S</text></g>
+                  <g><circle cx="270" cy="120" r="11" fill="#7fcfb0"/><text x="270" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#0b1612" font-family="Inter,sans-serif">A</text></g></svg>
+                  <div class="map__card"><b>Marcos · en camino</b><small>Llega en 12 min · cliente avisado por SMS</small></div>
+                </div>
+              </div>
             </div>
           </div>
           <div class="pane" id="p3" role="tabpanel" aria-labelledby="t3">
-            <div class="ui"><div class="ui__h">Avisos de hoy <small>8 abiertos</small></div>
-              <div class="row"><span><b>Farmacia Vila</b><small>Cámara de frío</small></span><span class="pill warn">Urgente</span><small>41 min</small></div>
-              <div class="row"><span><b>Clínica Sants</b><small>Caldera sin presión</small></span><span class="pill">Nuevo</span><small>4 min</small></div>
-              <div class="row"><span><b>Hotel Rambla</b><small>Aire de la sala 2 · Marc</small></span><span class="pill">En camino</span><small>18 min</small></div>
-              <div class="row"><span><b>Colegio Bosc</b><small>Radiadores aula 4</small></span><span class="pill ok">Resuelto</span><small>1 h</small></div>
+            <div class="mk">
+              <div class="mk__bar"><span class="mk__dots"><i></i><i></i><i></i></span><b>Almacén</b><span>Stock en tiempo real</span><span class="mk__sp"></span><span class="mk__btn">Inventario</span></div>
+              <div class="mk__kpis"><div><small>Valor en almacén</small><b>86.400 €</b></div><div><small>Bajo mínimo</small><b>6</b></div><div><small>Pedidos sugeridos</small><b>3</b></div></div>
+              <div class="stock">
+                <div class="stock__h"><span>Producto</span><span>Stock</span><span>Cobertura</span></div>
+                <div class="stock__r low"><span>Agua mineral 1,5 l<small>Pack 6</small></span><span class="sbar"><i style="--v:.12"></i><em style="--m:.3"></em></span><span>2 días</span></div>
+                <div class="stock__r low"><span>Refresco cola 33 cl<small>Caja 24</small></span><span class="sbar"><i style="--v:.2"></i><em style="--m:.3"></em></span><span>3 días</span></div>
+                <div class="stock__r"><span>Cerveza tercio<small>Caja 24</small></span><span class="sbar"><i style="--v:.64"></i><em style="--m:.3"></em></span><span>11 días</span></div>
+                <div class="stock__r"><span>Zumo naranja 1 l<small>Caja 12</small></span><span class="sbar"><i style="--v:.48"></i><em style="--m:.3"></em></span><span>8 días</span></div>
+                <div class="stock__r"><span>Agua con gas 1 l<small>Pack 6</small></span><span class="sbar"><i style="--v:.81"></i><em style="--m:.3"></em></span><span>15 días</span></div>
+              </div>
+              <div class="mk__alert ok"><span class="dot"></span><span><b>Pedido sugerido a Bebidas del Sur:</b> 14 líneas · 2.340 €. Calculado con las ventas de las últimas 6 semanas.</span><span class="mk__btn mk__btn--s">Enviar pedido</span></div>
             </div>
           </div>
           <div class="pane" id="p4" role="tabpanel" aria-labelledby="t4">
-            <div class="ui"><div class="ui__h">Encargos · WhatsApp <small>Hoy, 10:12</small></div>
-              <div class="msg me">Hola, quería un pastel de chocolate para 12 personas el sábado</div>
-              <div class="msg bot">Apuntado: <b>chocolate, 12 raciones, sábado 13 a las 11:00</b>. Te enviamos el enlace para pagar la señal.</div>
-              <div class="row"><span><b>Sábado 13 · 11:00</b><small>Chocolate · 12 raciones</small></span><span class="pill ok">Señal pagada</span><small></small></div>
+            <div class="mk">
+              <div class="mk__bar"><span class="mk__dots"><i></i><i></i><i></i></span><b>Encargos</b><span>Esta semana · 23 encargos</span><span class="mk__sp"></span><span class="mk__btn">Nuevo encargo</span></div>
+              <div class="split split--enc">
+                <div class="wa">
+                  <div class="wa__h"><img src="assets/icons/whatsapp.svg" alt="" width="16" height="16"><b>Carmen López</b><small>hoy 10:12</small></div>
+                  <div class="msg me">Hola, quería una tarta de chocolate para 12 personas el sábado a mediodía</div>
+                  <div class="msg bot">¡Hecho! Te la apuntamos para el <b>sábado 6 a las 12:00</b>. Para confirmarla, paga la señal de 15 € aquí: pago.horno.es/8F2K</div>
+                  <div class="msg me">Pagado, gracias</div>
+                </div>
+                <div class="enc">
+                  <div class="enc__card"><div class="enc__t"><b>Tarta de chocolate · 12 raciones</b><span class="pill ok">Señal pagada</span></div><small>Carmen López · sábado 6, 12:00 · recoge en Tienda Centro</small></div>
+                  <p class="enc__h">Producción del sábado</p>
+                  <div class="enc__r"><span>Tarta de chocolate</span><b>4</b></div>
+                  <div class="enc__r"><span>Tarta de queso</span><b>3</b></div>
+                  <div class="enc__r"><span>Brazo de gitano</span><b>2</b></div>
+                  <div class="enc__r"><span>Roscón por encargo</span><b>5</b></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -685,7 +794,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
     <div class="wrap">
       <div class="s__head rv"><h2 id="pr-h">Cómo trabajamos</h2><p>Un método en tres pasos. Antes de empezar sabéis qué vais a recibir, en qué plazo y a qué precio.</p></div>
       <div class="steps">
-        <article class="card step rv"><span class="n" aria-hidden="true">1</span><h3>Diagnóstico</h3><p>Una reunión en vuestras instalaciones o por videollamada para entender cómo se trabaja hoy.</p></article>
+        <article class="card step rv"><span class="n" aria-hidden="true">1</span><h3>Diagnóstico</h3><p>Una videollamada para entender cómo se trabaja hoy: qué pasos hay, quién los hace y dónde se pierde tiempo.</p></article>
         <article class="card step rv"><span class="n" aria-hidden="true">2</span><h3>Propuesta cerrada</h3><p>Alcance, plazo y presupuesto cerrados y por escrito antes de empezar.</p></article>
         <article class="card step rv"><span class="n" aria-hidden="true">3</span><h3>Implantación</h3><p>Puesta en marcha, formación al equipo en el propio puesto de trabajo y ajustes durante las primeras semanas.</p></article>
       </div>
@@ -716,7 +825,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
         <div><h3>¿Tenemos que cambiar de programa de gestión?</h3><p>No. Vuestro ERP (SAP, A3, Holded…) sigue funcionando como motor por detrás, y el equipo trabaja en una herramienta central hecha a vuestra medida, más sencilla y pensada para vuestro proceso.</p></div>
         <div><h3>Mi equipo no es de ordenadores. ¿Lo usará?</h3><p>Está pensado para eso: botones grandes, pocos pasos y en el móvil o la tablet que ya tenéis. Lo explicamos con el equipo delante.</p></div>
         <div><h3>¿Y si mañana necesitamos algo más?</h3><p>El sistema está pensado para crecer: un local nuevo, otro proceso o un informe más. Cada ampliación se presupuesta aparte, con el mismo método: alcance y precio cerrados antes de empezar.</p></div>
-        <div><h3>¿Trabajáis fuera de Barcelona?</h3><p>Sí, en toda España. La primera reunión puede ser en vuestro local o por videollamada.</p></div>
+        <div><h3>¿Trabajáis en toda España?</h3><p>Sí. Trabajamos por videollamada con empresas de cualquier ciudad, y la puesta en marcha se hace en remoto con vuestro equipo.</p></div>
       </div>
     </div>
   </section>
@@ -730,7 +839,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
         <ol class="next">
           <li><b>Revisamos vuestro caso</b><span>Leemos lo que nos contáis y preparamos preguntas concretas.</span></li>
           <li><b>Os llamamos</b><span>En un día laborable, para confirmar el alcance y concertar la reunión.</span></li>
-          <li><b>Reunión de diagnóstico</b><span>En vuestras instalaciones o por videollamada, sin coste.</span></li>
+          <li><b>Reunión de diagnóstico</b><span>Por videollamada y sin coste.</span></li>
         </ol>
         <div class="case" aria-live="polite"><p class="case__t">Vuestro caso</p><ul id="caseList"><li class="case__empty">Aún no has elegido nada.</li></ul></div>
       </div>
@@ -762,8 +871,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
             <div class="f"><label for="f-t">Teléfono</label><input id="f-t" type="tel" inputmode="tel" autocomplete="tel" required><span class="err" id="e-t"></span></div>
             <div class="f full"><label for="f-e">Email</label><input id="f-e" type="email" inputmode="email" autocomplete="email" required><span class="err" id="e-e"></span></div>
           </div>
-          <p class="wiz__q">Primera reunión</p><div class="chips"><label class="chip"><input type="radio" name="reunion" value="En nuestras instalaciones"><span>En nuestras instalaciones</span></label><label class="chip"><input type="radio" name="reunion" value="Por videollamada"><span>Por videollamada</span></label><label class="chip"><input type="radio" name="reunion" value="Nos da igual"><span>Nos da igual</span></label></div>
-          <div class="f full"><label for="f-m">¿Algo más que debamos saber? <small>(opcional)</small></label><textarea id="f-m" rows="3"></textarea></div>
+                    <div class="f full"><label for="f-m">¿Algo más que debamos saber? <small>(opcional)</small></label><textarea id="f-m" rows="3"></textarea></div>
           <label class="consent"><input type="checkbox" id="f-ok"><span>Acepto que EcueStudio use estos datos solo para responder a mi solicitud.</span></label>
           <p class="wiz__err" id="err4"></p>
         </fieldset>
@@ -864,7 +972,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
   let step=0;
   const vals=n=>[...wiz.querySelectorAll(`input[name="${n}"]:checked`)].map(i=>i.value);
   const caseList=document.getElementById('caseList');
-  const LBL={mejorar:'Mejorar',hoy:'Hoy usan',sector:'Sector',personas:'Personas',cuando:'Plazo',reunion:'Reunión'};
+  const LBL={mejorar:'Mejorar',hoy:'Hoy usan',sector:'Sector',personas:'Personas',cuando:'Plazo'};
   function renderCase(){const rows=Object.keys(LBL).map(k=>[LBL[k],vals(k)]).filter(r=>r[1].length);
     caseList.innerHTML=rows.length?rows.map(([l,v])=>`<li><span>${l}</span><b>${v.join(', ')}</b></li>`).join(''):'<li class="case__empty">Aún no has elegido nada.</li>';}
   wiz.addEventListener('change',renderCase);
@@ -950,7 +1058,7 @@ function tex(draw, w = 512, h = 384) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
-const HAND = [['Costilla 4 kg', 'Butifarra 5 kg', 'Carré s/filete'], ['Pedido lunes', 'Hamb. ¿cuántas?', 'Bandejas x6'], ['Turno sábado', '¿quién cierra?', 'Laia libra'], ['Llamar a Plaza', 'la cámara pita', 'urgente!!']];
+const HAND = [['Costilla 4 kg', 'Butifarra 5 kg', 'Carré s/filete'], ['Pedido lunes', 'Hamb. ¿cuántas?', 'Bandejas x6'], ['Turno sábado', '¿quién cierra?', 'Laura libra'], ['Llamar a Plaza', 'la cámara pita', 'urgente!!']];
 const POST = ['¡URGENTE!', 'Ruta jueves', 'Falta 1 caja', '¿Pagado?'];
 const CHAT = [['¿Habéis visto', 'mi pedido?'], ['Vale, ahora', 'lo miro'], ['Me falta', 'la factura'], ['¿A qué hora', 'llega?']];
 const paperT = HAND.map(lines => tex((g, w, h) => {

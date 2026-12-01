@@ -11,9 +11,10 @@ Diseña como un **diseñador UI senior de una agencia premiada** (nivel Awwwards
 - Accesible: contraste 4.5:1 en texto, foco visible, textos reales en HTML (el 3D nunca lleva texto que no esté también en la página).
 
 ## Reglas de contenido
-- Sección «Un sistema real»: capturas reales de la herramienta de pedidos tienda→obrador (motor de `productos/pedidos-internos/`, datos de demo «Forn d'Exemple»). Nunca usar capturas con nombres de negocios reales visitados (Casanovas, Sanmartí…).
+- Sección «Un sistema real»: capturas reales de la herramienta de pedidos tienda→obrador (motor de `productos/pedidos-internos/`, datos de demo en castellano «Horno de Ejemplo» (config generada aparte, sin tocar las demos)). Nunca usar capturas con nombres de negocios reales visitados (Casanovas, Sanmartí…).
 - Feedback 1-12-2026: titular en un solo estilo, sin cápsula arriba, sin dorado; mantener los papeles volando del hero.
 - Mensaje principal: **especialistas en optimizar procesos y en crear sistemas desde cero**. No presentarse como "software a medida para pymes" (hay demasiados).
+- **Todo en castellano, nada en catalán** (la verán empresas de toda España), también nombres de ejemplo y capturas. Reuniones solo por videollamada: no ofrecer visitas presenciales.
 - Copia en castellano, clara, sin palabras huecas ("innovador", "soluciones integrales", "potenciar"...).
 - No inventar clientes, testimonios ni cifras de resultados. Los ejemplos son "ejemplos de lo que construimos".
 - La marca es **EcueStudio** (dominio aún sin comprar).
