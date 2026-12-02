@@ -1,9 +1,9 @@
 # Genera las páginas de soluciones (SEO), sitemap.xml y robots.txt.
 # Uso (desde la carpeta de la web):  python3 generador/paginas.py
-# Cuando compremos el dominio: cambiar BASE aquí y en index.html (canonical, og:image y JSON-LD) y volver a ejecutar.
+# Dominio propio: ecuestudio.com (desde 02-12-2026). Si cambia, cambiar BASE aquí y en index.html y volver a ejecutar.
 import json, os, html
-BASE = "https://paulasanchezmunoz5.github.io/ecuestudio/"
-HOY = "2026-12-01"
+BASE = "https://ecuestudio.com/"
+HOY = "2026-12-02"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 ARROW = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'

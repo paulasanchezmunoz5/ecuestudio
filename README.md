@@ -25,7 +25,7 @@ Carpeta `logo/` (nuevo desde 1-12-2026): una «e» de un solo trazo continuo (el
 - [ ] Después: comprar dominio (ecuestudio.com / .es) y conectarlo.
 
 ## Enlace público (para enseñarla)
-https://paulasanchezmunoz5.github.io/ecuestudio/ · repo público `paulasanchezmunoz5/ecuestudio` (GitHub Pages, rama `main`).
+https://ecuestudio.com/ (dominio propio, CNAME) · antes https://paulasanchezmunoz5.github.io/ecuestudio/ · repo público `paulasanchezmunoz5/ecuestudio` (GitHub Pages, rama `main`).
 Para actualizarla: `git add -A && git commit -m "..." && git push` desde esta carpeta; en 1-2 minutos se ve el cambio.
 
 ## Cómo verla en local

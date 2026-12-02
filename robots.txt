@@ -3,4 +3,4 @@ Allow: /
 Disallow: /generador/
 Disallow: /version-
 
-Sitemap: https://paulasanchezmunoz5.github.io/ecuestudio/sitemap.xml
+Sitemap: https://ecuestudio.com/sitemap.xml

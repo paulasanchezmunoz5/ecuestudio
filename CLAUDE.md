@@ -17,7 +17,7 @@ Diseña como un **diseñador UI senior de una agencia premiada** (nivel Awwwards
 - **Todo en castellano, nada en catalán** (la verán empresas de toda España), también nombres de ejemplo y capturas. No mencionar el formato de las reuniones (ni videollamada ni presencial).
 - Copia en castellano, clara, sin palabras huecas ("innovador", "soluciones integrales", "potenciar"...).
 - No inventar clientes, testimonios ni cifras de resultados. Los ejemplos son "ejemplos de lo que construimos".
-- La marca es **EcueStudio** (dominio aún sin comprar). Logo: «e» de un trazo con punto (`logo/`).
+- La marca es **EcueStudio** (dominio ecuestudio.com). Logo: «e» de un trazo con punto (`logo/`).
 - SEO: las páginas de soluciones salen de `generador/paginas.py` (no tocar sus `index.html` a mano). El titular de la portada es «Especialistas optimizando procesos» (exactamente así, decidido por Paula); las palabras de búsqueda (CRM a medida, aplicación de pedidos, control de stock…) van en las páginas de soluciones, la sección #soluciones, el título y la descripción.
 
 ## Técnico
