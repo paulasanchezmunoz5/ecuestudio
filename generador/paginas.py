@@ -297,7 +297,7 @@ def footer(prefix="../"):
     <div><h4>Empresa</h4><ul><li><a href="{prefix}#proceso">Método</a></li><li><a href="{prefix}#ejemplos">Ejemplos</a></li><li><a href="{prefix}#preguntas">Preguntas</a></li></ul></div>
     <div><h4>Contacto</h4><ul><li><a href="{prefix}#contacto">Solicitar reunión</a></li><li><a href="mailto:info@ecuestudio.com">info@ecuestudio.com</a></li></ul></div>
   </div>
-  <div class="foot__row"><span>© 2026 EcueStudio</span><span>SAP y el resto de marcas citadas pertenecen a sus propietarios · <a href="{prefix}aviso-legal/">Aviso legal</a> · <a href="{prefix}privacidad/">Privacidad</a> · <a href="{prefix}cookies/">Cookies</a></span></div>
+  <div class="foot__row"><span>© 2026 EcueStudio</span><span>SAP y el resto de marcas citadas pertenecen a sus propietarios</span></div>
 </div></footer>'''
 
 def page(p):
