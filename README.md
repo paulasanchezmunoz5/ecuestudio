@@ -33,7 +33,7 @@ Para actualizarla: `git add -A && git commit -m "..." && git push` desde esta ca
 
 ## Falta
 - [ ] Comprar el dominio cuando la web esté terminada (nombre decidido: EcueStudio).
-- [ ] Teléfono, email y envío real del formulario (ahora mailto a hola@ecuestudio.example).
+- [ ] Teléfono y envío real del formulario (ahora mailto a hola@ecuestudio.com, buzón en Zoho Mail).
 - [ ] Revisar promesas ("primera reunión sin coste", "precio cerrado").
 - [x] El kit de la v2 queda fuera del repositorio (`.gitignore`).
 
