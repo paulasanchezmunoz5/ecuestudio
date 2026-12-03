@@ -914,12 +914,13 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
             <div class="f full"><label for="f-e">Email</label><input id="f-e" type="email" inputmode="email" autocomplete="email" required><span class="err" id="e-e"></span></div>
           </div>
                     <div class="f full"><label for="f-m">¿Algo más que debamos saber? <small>(opcional)</small></label><textarea id="f-m" rows="3"></textarea></div>
+          <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-web">No rellenar</label><input id="f-web" name="web" tabindex="-1" autocomplete="off"></div>
           <label class="consent"><input type="checkbox" id="f-ok"><span>Acepto que EcueStudio use estos datos solo para responder a mi solicitud.</span></label>
           <p class="wiz__err" id="err4"></p>
         </fieldset>
         <div class="wiz__done" id="wizDone" hidden>
-          <h3>Solicitud preparada</h3>
-          <p>Se ha abierto tu correo con todo lo que nos has contado. Al enviarlo, te llamamos en un día laborable.</p>
+          <h3>¡Recibido!</h3>
+          <p id="wizDoneTxt">Ya tenemos tu solicitud. Te llamamos en un día laborable para concertar la reunión.</p>
         </div>
         <div class="wiz__nav">
           <button class="btn btn--ghost" type="button" id="wizBack" hidden>Atrás</button>
@@ -1030,11 +1031,19 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
       const bad=!v||(f==='f-t'&&v.replace(/\D/g,'').length<9)||(f==='f-e'&&!/^\S+@\S+\.\S+$/.test(v));el.parentElement.classList.toggle('bad',bad);el.setAttribute('aria-invalid',bad);document.getElementById(er).textContent=bad?m:'';if(bad&&ok){el.focus();ok=false}});
       if(ok&&!document.getElementById('f-ok').checked){e.textContent='Marca la casilla para que podamos responderte.';ok=false}return ok}
     return true}
-  next.addEventListener('click',()=>{if(!check(step))return;if(step<panes.length-1){show(step+1);return}
+  const ENVIO='https://script.google.com/macros/s/AKfycbyreGIAZ6JKPUTYB015pwehxO2ge93OU64PuIemuUNvOaaeBB9PihjIn5-luW-y_HQ/exec';
+  const fin=txt=>{panes.forEach(p=>p.classList.remove('on'));if(txt)document.getElementById('wizDoneTxt').textContent=txt;document.getElementById('wizDone').hidden=false;next.hidden=true;back.hidden=true;document.getElementById('wizBar').style.width='100%';document.getElementById('wizStep').textContent='Listo';};
+  next.addEventListener('click',async()=>{if(!check(step))return;if(step<panes.length-1){show(step+1);return}
     const g=id=>document.getElementById(id).value.trim();
-    const body=[`Nombre: ${g('f-n')}`,`Empresa: ${g('f-c')}`,`Cargo: ${g('f-r')}`,`Teléfono: ${g('f-t')}`,`Email: ${g('f-e')}`,'',...Object.keys(LBL).map(k=>`${LBL[k]}: ${vals(k).join(', ')||'-'}`),'',g('f-m')].join('\n');
-    location.href='mailto:info@ecuestudio.com?subject='+encodeURIComponent('Solicitud de reunión: '+g('f-c'))+'&body='+encodeURIComponent(body);
-    panes.forEach(p=>p.classList.remove('on'));document.getElementById('wizDone').hidden=false;next.hidden=true;back.hidden=true;document.getElementById('wizBar').style.width='100%';document.getElementById('wizStep').textContent='Listo';});
+    const d={nombre:g('f-n'),empresa:g('f-c'),cargo:g('f-r'),telefono:g('f-t'),email:g('f-e'),mensaje:g('f-m'),web:g('f-web'),
+      mejorar:vals('mejorar').join(', '),hoy:vals('hoy').join(', '),sector:vals('sector').join(', '),personas:vals('personas').join(', '),cuando:vals('cuando').join(', '),
+      consentimiento:'Sí ('+new Date().toLocaleString('es-ES')+')',origen:(new URLSearchParams(location.search).get('utm_source')||document.referrer||'directo').slice(0,200)};
+    next.disabled=true;next.firstChild.textContent='Enviando… ';
+    try{const r=await fetch(ENVIO,{method:'POST',body:new URLSearchParams(d)});const j=await r.json();if(!j.ok)throw 0;fin();}
+    catch(e){const body=[`Nombre: ${d.nombre}`,`Empresa: ${d.empresa}`,`Cargo: ${d.cargo}`,`Teléfono: ${d.telefono}`,`Email: ${d.email}`,'',...Object.keys(LBL).map(k=>`${LBL[k]}: ${vals(k).join(', ')||'-'}`),'',d.mensaje].join('\n');
+      location.href='mailto:info@ecuestudio.com?subject='+encodeURIComponent('Solicitud de reunión: '+d.empresa)+'&body='+encodeURIComponent(body);
+      fin('No hemos podido enviarla automáticamente, así que se ha abierto tu correo con todo escrito: solo tienes que darle a enviar. También puedes escribirnos a info@ecuestudio.com.');}
+    finally{next.disabled=false;}});
   back.addEventListener('click',()=>show(Math.max(0,step-1)));
 })();
 </script>
