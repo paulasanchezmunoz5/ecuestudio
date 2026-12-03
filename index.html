@@ -936,7 +936,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
       <div><a class="brand" href="#top"><img src="logo/ecuestudio-logo-oscuro.svg" alt="EcueStudio" width="118" height="28"></a><p>Especialistas optimizando procesos y creando sistemas desde cero. Trabajamos en toda España.</p></div>
       <div><h4>Soluciones</h4><ul><li><a href="optimizacion-de-procesos/">Optimización de procesos</a></li><li><a href="crm-a-medida/">CRM a medida</a></li><li><a href="aplicacion-de-pedidos/">Aplicación de pedidos</a></li><li><a href="control-de-stock/">Control de stock e inventario</a></li><li><a href="gestion-de-turnos/">Gestión de turnos de personal</a></li><li><a href="partes-de-trabajo/">Partes de trabajo y averías</a></li><li><a href="digitalizar-procesos/">Digitalizar procesos</a></li></ul></div>
       <div><h4>Empresa</h4><ul><li><a href="#proceso">Método</a></li><li><a href="#ejemplos">Ejemplos</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
-      <div><h4>Contacto</h4><ul><li><a href="#contacto">Solicitar reunión</a></li><li><a href="mailto:hola@ecuestudio.com">hola@ecuestudio.com</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="#contacto">Solicitar reunión</a></li><li><a href="mailto:info@ecuestudio.com">info@ecuestudio.com</a></li></ul></div>
     </div>
     <p class="foot__word" aria-hidden="true">EcueStudio</p>
     <div class="foot__row"><span>© 2026 EcueStudio</span><span>SAP y el resto de marcas citadas pertenecen a sus propietarios · Aviso legal · Privacidad · Cookies</span></div>
@@ -1033,7 +1033,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
   next.addEventListener('click',()=>{if(!check(step))return;if(step<panes.length-1){show(step+1);return}
     const g=id=>document.getElementById(id).value.trim();
     const body=[`Nombre: ${g('f-n')}`,`Empresa: ${g('f-c')}`,`Cargo: ${g('f-r')}`,`Teléfono: ${g('f-t')}`,`Email: ${g('f-e')}`,'',...Object.keys(LBL).map(k=>`${LBL[k]}: ${vals(k).join(', ')||'-'}`),'',g('f-m')].join('\n');
-    location.href='mailto:hola@ecuestudio.com?subject='+encodeURIComponent('Solicitud de reunión: '+g('f-c'))+'&body='+encodeURIComponent(body);
+    location.href='mailto:info@ecuestudio.com?subject='+encodeURIComponent('Solicitud de reunión: '+g('f-c'))+'&body='+encodeURIComponent(body);
     panes.forEach(p=>p.classList.remove('on'));document.getElementById('wizDone').hidden=false;next.hidden=true;back.hidden=true;document.getElementById('wizBar').style.width='100%';document.getElementById('wizStep').textContent='Listo';});
   back.addEventListener('click',()=>show(Math.max(0,step-1)));
 })();
