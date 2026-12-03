@@ -13,15 +13,17 @@ BASE = "https://ecuestudio.com/"
 ACTUALIZADO = "3 de diciembre de 2026"
 
 DATOS = {
-    "titular": "",      # nombre y apellidos completos
-    "nif": "",          # NIF / DNI
-    "domicilio": "",    # dirección completa (calle, número, CP, población, provincia)
+    "titular": "Global Properties Ecue SL",   # igual que en las webs de afiliados (decisión de Paula, 03-12-2026)
+    "nif": "B22899124",                       # CIF
+    "domicilio": "",    # opcional: dirección completa (la LSSI la pide; en afiliados tampoco está todavía)
     "email": "info@ecuestudio.com",
 }
 
 def e(s): return html.escape(s, quote=True)
 D = {k: e(v) if v else f'<mark>[{k.upper()}]</mark>' for k, v in DATOS.items()}
-COMPLETO = all(DATOS.values())
+COMPLETO = bool(DATOS['titular'] and DATOS['nif'])
+DOM_LI = f"<li><b>Domicilio:</b> {D['domicilio']}</li>" if DATOS['domicilio'] else ''
+DOM_TXT = f", {D['domicilio']}" if DATOS['domicilio'] else ''
 
 PAGES = [
 dict(slug="aviso-legal", title="Aviso legal · EcueStudio", h1="Aviso legal", body=f"""
@@ -29,8 +31,8 @@ dict(slug="aviso-legal", title="Aviso legal · EcueStudio", h1="Aviso legal", bo
 <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI), estos son los datos del titular de <b>ecuestudio.com</b>:</p>
 <ul>
 <li><b>Titular:</b> {D['titular']}</li>
-<li><b>NIF:</b> {D['nif']}</li>
-<li><b>Domicilio:</b> {D['domicilio']}</li>
+<li><b>CIF:</b> {D['nif']}</li>
+{DOM_LI}
 <li><b>Email:</b> <a href="mailto:{DATOS['email']}">{D['email']}</a></li>
 <li><b>Nombre comercial:</b> EcueStudio</li>
 </ul>
@@ -48,7 +50,7 @@ dict(slug="aviso-legal", title="Aviso legal · EcueStudio", h1="Aviso legal", bo
 dict(slug="privacidad", title="Política de privacidad · EcueStudio", h1="Política de privacidad", body=f"""
 <p>Te explicamos de forma sencilla qué datos recogemos, para qué y qué derechos tienes, según el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p>
 <h2>Responsable</h2>
-<p>{D['titular']} (EcueStudio), NIF {D['nif']}, {D['domicilio']}. Email: <a href="mailto:{DATOS['email']}">{D['email']}</a>.</p>
+<p>{D['titular']} (EcueStudio), CIF {D['nif']}{DOM_TXT}. Email: <a href="mailto:{DATOS['email']}">{D['email']}</a>.</p>
 <h2>Qué datos recogemos</h2>
 <p>Solo los que nos das en el formulario de contacto: nombre, empresa, cargo (opcional), teléfono, email y lo que nos cuentas sobre vuestra empresa y vuestros procesos. También guardamos la fecha en que aceptas esta política. Si nos escribes por email, los datos de ese mensaje.</p>
 <h2>Para qué los usamos</h2>
@@ -135,7 +137,7 @@ if not COMPLETO:
     for p in PAGES:
         d = os.path.join(out, p["slug"]); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(p))
-    faltan = [k for k, v in DATOS.items() if not v]
+    faltan = [k for k in ('titular', 'nif') if not DATOS[k]]
     print("VISTA PREVIA (no se ha tocado la web). Faltan:", ", ".join(faltan), "→", out)
     sys.exit(0)
 
