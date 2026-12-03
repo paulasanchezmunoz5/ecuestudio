@@ -944,6 +944,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
   </div>
 </footer>
 
+<script src="avisos.js"></script>
 <script src="vendor/gsap/gsap.min.js"></script>
 <script src="vendor/gsap/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis/lenis.min.js"></script>
@@ -1039,7 +1040,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
       mejorar:vals('mejorar').join(', '),hoy:vals('hoy').join(', '),sector:vals('sector').join(', '),personas:vals('personas').join(', '),cuando:vals('cuando').join(', '),
       consentimiento:'Sí ('+new Date().toLocaleString('es-ES')+')',origen:(new URLSearchParams(location.search).get('utm_source')||document.referrer||'directo').slice(0,200)};
     next.disabled=true;next.firstChild.textContent='Enviando… ';
-    try{const r=await fetch(ENVIO,{method:'POST',body:new URLSearchParams(d)});const j=await r.json();if(!j.ok)throw 0;fin();}
+    try{const r=await fetch(ENVIO,{method:'POST',body:new URLSearchParams(d)});const j=await r.json();if(!j.ok)throw 0;fin();if(window.ecueAviso)ecueAviso({t:'f',s:d.sector});}
     catch(e){const body=[`Nombre: ${d.nombre}`,`Empresa: ${d.empresa}`,`Cargo: ${d.cargo}`,`Teléfono: ${d.telefono}`,`Email: ${d.email}`,'',...Object.keys(LBL).map(k=>`${LBL[k]}: ${vals(k).join(', ')||'-'}`),'',d.mensaje].join('\n');
       location.href='mailto:info@ecuestudio.com?subject='+encodeURIComponent('Solicitud de reunión: '+d.empresa)+'&body='+encodeURIComponent(body);
       fin('No hemos podido enviarla automáticamente, así que se ha abierto tu correo con todo escrito: solo tienes que darle a enviar. También puedes escribirnos a info@ecuestudio.com.');}

@@ -388,6 +388,7 @@ def page(p):
   </div></section>
 </main>
 {footer()}
+<script src="../avisos.js" defer></script>
 </body>
 </html>
 '''
