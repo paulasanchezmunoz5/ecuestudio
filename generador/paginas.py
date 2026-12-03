@@ -295,7 +295,7 @@ def footer(prefix="../"):
     <div><a class="brand" href="{prefix}"><img src="{prefix}logo/ecuestudio-logo-oscuro.svg" alt="EcueStudio" width="118" height="28"></a><p>Especialistas optimizando procesos y creando sistemas desde cero. Trabajamos en toda España.</p></div>
     <div><h4>Soluciones</h4><ul>{links}</ul></div>
     <div><h4>Empresa</h4><ul><li><a href="{prefix}#proceso">Método</a></li><li><a href="{prefix}#ejemplos">Ejemplos</a></li><li><a href="{prefix}#preguntas">Preguntas</a></li></ul></div>
-    <div><h4>Contacto</h4><ul><li><a href="{prefix}#contacto">Solicitar reunión</a></li><li><a href="mailto:info@ecuestudio.com">info@ecuestudio.com</a></li><li><a href="tel:+34683394458">683 394 458</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a href="{prefix}#contacto">Solicitar reunión</a></li><li><a href="mailto:info@ecuestudio.com">info@ecuestudio.com</a></li><li><a href="tel:+34683394458">683 394 458</a></li><li><a href="https://www.tiktok.com/@ecuestudio.com" rel="noopener" target="_blank">TikTok</a></li></ul></div>
   </div>
   <div class="foot__row"><span>© 2026 EcueStudio</span><span>SAP y el resto de marcas citadas pertenecen a sus propietarios · <a href="{prefix}aviso-legal/">Aviso legal</a></span></div>
 </div></footer>'''
