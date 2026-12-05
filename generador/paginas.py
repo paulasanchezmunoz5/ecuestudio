@@ -397,7 +397,7 @@ for p in PAGES:
     d = os.path.join(ROOT, p["slug"]); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w").write(page(p))
 
-urls = [BASE] + [BASE + p["slug"] + "/" for p in PAGES]
+urls = [BASE, BASE + "en/", BASE + "fr/"] + [BASE + p["slug"] + "/" for p in PAGES]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{u}</loc><lastmod>{HOY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
