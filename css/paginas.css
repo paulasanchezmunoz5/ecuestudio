@@ -21,6 +21,13 @@ p{text-wrap:pretty}
 .nav__links{display:flex;gap:26px;margin-left:auto;font-size:15px}
 .nav__links a{text-decoration:none;color:var(--ink2);transition:color .2s}
 .nav__links a:hover{color:var(--ink)}
+/* selector de idioma (igual que en la portada) */
+.lang{display:flex;gap:2px;font:600 13px/1 var(--text);letter-spacing:.05em}
+.lang a{padding:9px 9px;border-radius:999px;color:var(--muted);text-decoration:none;transition:color .2s,background-color .2s}
+.lang a:hover{color:var(--ink)}.lang a[aria-current]{color:var(--ink);background:rgba(255,255,255,.08)}
+.nav__links a,.nav .btn{white-space:nowrap}
+@media (max-width:1100px){.nav__in{gap:20px}.nav__links{gap:18px;font-size:14px}
+  html[lang="fr"] .nav__links{display:none}html[lang="fr"] .nav .lang{margin-left:auto}}
 
 /* buttons */
 .btn{--h:52px;display:inline-flex;align-items:center;gap:10px;height:var(--h);padding:0 24px;border-radius:8px;font:600 15px/1 var(--text);text-decoration:none;border:1px solid transparent;transition:transform .25s var(--ease),background-color .25s,border-color .25s}
@@ -114,7 +121,7 @@ p{text-wrap:pretty}
 .foot__row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}
 
 @media (max-width:900px){
-  .nav__links{display:none}.nav .btn{margin-left:auto}
+  .nav__links{display:none}.nav .lang{margin-left:auto}
   .hero{grid-template-columns:1fr;padding-bottom:70px}
   .s{padding:72px 0}
   .s__head,.faq{grid-template-columns:1fr;gap:18px}
@@ -123,6 +130,7 @@ p{text-wrap:pretty}
   .foot__cols{grid-template-columns:1fr 1fr}
 }
 @media (max-width:520px){
+  .nav .btn{display:none}
   .flow{grid-template-columns:1fr}
   .ctas .btn{width:100%;justify-content:center}
   .foot__cols{grid-template-columns:1fr}

@@ -1,13 +1,15 @@
 # Genera la portada en inglés (en/index.html) y en francés (fr/index.html) a partir de index.html (castellano).
-# Uso (desde la carpeta de la web):  python3 generador/idiomas.py
+# Uso (desde la carpeta de la web), siempre los tres en este orden:
+#   python3 generador/paginas.py && python3 generador/legales.py && python3 generador/idiomas.py
 # La portada en castellano es la original: se cambia allí y se vuelve a ejecutar esto. No tocar en/ ni fr/ a mano.
 # Si un texto en castellano cambia, el programa se para y dice cuál: hay que actualizar su traducción aquí.
-# Las páginas de soluciones (optimizacion-de-procesos/, crm-a-medida/…) siguen solo en castellano:
-# en inglés y francés las tarjetas de #soluciones no enlazan a ellas.
+# Las tarjetas de #soluciones, el pie y los datos estructurados enlazan a las páginas del mismo idioma
+# (direcciones en generador/paginas_i18n.py). Las capturas traducidas están en img/en/ e img/fr/.
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SLUGS = ["optimizacion-de-procesos", "crm-a-medida", "aplicacion-de-pedidos", "control-de-stock",
-         "gestion-de-turnos", "partes-de-trabajo", "digitalizar-procesos"]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paginas_i18n import SLUGS
+CAPTURAS = ["sistema-obrador.jpg", "sistema-direccio.jpg", "sistema-tienda.jpg"]
 
 # (castellano, inglés, francés). Se aplican de más largo a más corto, en todas las apariciones.
 T = [
@@ -16,7 +18,7 @@ T = [
 ('EcueStudio · Optimización de procesos y sistemas a medida para empresas',
  'EcueStudio · Process optimisation and custom business systems',
  'EcueStudio · Optimisation des processus et systèmes sur mesure pour entreprises'),
-('Especialistas optimizando procesos. Creamos desde cero CRM, aplicaciones de pedidos, control de stock, turnos y partes de trabajo a medida para empresas pequeñas y medianas de toda España.',
+('Especialistas optimizando procesos. Creamos desde cero CRM, aplicaciones de pedidos, control de stock, turnos y partes de trabajo a medida para empresas pequeñas y medianas.',
  'Process optimisation specialists. We build custom CRMs, order management apps, stock control, staff scheduling and work order systems from scratch for small and medium-sized businesses.',
  'Spécialistes de l’optimisation des processus. Nous créons de zéro des CRM, applications de commandes, gestion des stocks, plannings et bons d’intervention sur mesure pour les PME.'),
 ('<link rel="canonical" href="https://ecuestudio.com/">', '<link rel="canonical" href="https://ecuestudio.com/en/">', '<link rel="canonical" href="https://ecuestudio.com/fr/">'),
@@ -29,7 +31,6 @@ T = [
 ('Especialistas optimizando procesos y creando sistemas desde cero para empresas: CRM a medida, aplicaciones de pedidos, control de stock, gestión de turnos y partes de trabajo.',
  'Specialists in optimising processes and building systems from scratch for businesses: custom CRMs, order apps, stock control, staff scheduling and work orders.',
  'Spécialistes de l’optimisation des processus et de la création de systèmes sur mesure : CRM, applications de commandes, gestion des stocks, plannings et bons d’intervention.'),
-('"name": "España"', '"name": "Spain"', '"name": "Espagne"'),
 ('"inLanguage": "es"', '"inLanguage": "en"', '"inLanguage": "fr"'),
 ('"Digitalización de procesos"', '"Process digitalisation"', '"Digitalisation des processus"'),
 ('"Aplicación de pedidos"', '"Order management app"', '"Application de commandes"'),
@@ -114,14 +115,14 @@ T = [
 ('tabindex="-1">Dirección<', 'tabindex="-1">Management<', 'tabindex="-1">Direction<'),
 ('pedidos.<b>vuestra-empresa</b>.com', 'orders.<b>your-company</b>.com', 'commandes.<b>votre-entreprise</b>.com'),
 ('Pantalla del obrador: lista de pedidos de cada tienda con su estado y el detalle del pedido seleccionado con el botón Empezar a preparar',
- 'Production screen: list of orders from each shop with their status and the selected order’s details (screenshot in Spanish)',
- 'Écran de l’atelier : liste des commandes de chaque boutique avec leur statut et le détail de la commande sélectionnée (capture en espagnol)'),
+ 'Production screen: list of orders from each shop with their status and the selected order’s details',
+ 'Écran de l’atelier : liste des commandes de chaque boutique avec leur statut et le détail de la commande sélectionnée'),
 ('Pantalla de dirección: pedidos de hoy, porcentaje servido completo, tiempo medio del obrador y pedidos en directo por estado',
- 'Management screen: today’s orders, share delivered in full, average production time and live orders by status (screenshot in Spanish)',
- 'Écran de direction : commandes du jour, taux de commandes complètes, temps moyen de l’atelier et commandes en direct par statut (capture en espagnol)'),
+ 'Management screen: today’s orders, share delivered in full, average production time and live orders by status',
+ 'Écran de direction : commandes du jour, taux de commandes complètes, temps moyen de l’atelier et commandes en direct par statut'),
 ('Pantalla de una tienda en el móvil: botón de nuevo pedido y pedidos en curso con su estado',
- 'A shop’s screen on a phone: new order button and orders in progress with their status (screenshot in Spanish)',
- 'Écran d’une boutique sur mobile : bouton nouvelle commande et commandes en cours avec leur statut (capture en espagnol)'),
+ 'A shop’s screen on a phone: new order button and orders in progress with their status',
+ 'Écran d’une boutique sur mobile : bouton nouvelle commande et commandes en cours avec leur statut'),
 ('<b>Pedidos en directo</b><span>Cada tienda pide desde el móvil y el obrador recibe un aviso al momento.</span>',
  '<b>Live orders</b><span>Each shop orders from a phone and production is alerted instantly.</span>',
  '<b>Commandes en direct</b><span>Chaque boutique commande depuis son mobile et l’atelier est prévenu immédiatement.</span>'),
@@ -134,7 +135,7 @@ T = [
 ('<b>Conectado</b><span>Exporta a Excel para el programa de gestión, con los códigos que pida.</span>',
  '<b>Connected</b><span>Exports to Excel for the accounting software, with the codes it needs.</span>',
  '<b>Connecté</b><span>Export Excel pour le logiciel de gestion, avec les codes demandés.</span>'),
-('Capturas del sistema con datos de demostración.', 'Screenshots of the system with demo data (interface in Spanish).', 'Captures du système avec des données de démonstration (interface en espagnol).'),
+('Capturas del sistema con datos de demostración.', 'Screenshots of the system with demo data.', 'Captures du système avec des données de démonstration.'),
 
 # --- qué hacemos
 ('Somos especialistas en procesos. Primero los optimizamos y después creamos desde cero el sistema que los sostiene. Nada de programas genéricos.',
@@ -270,7 +271,8 @@ T = [
 ('<span>Brazo de gitano</span>', '<span>Swiss roll</span>', '<span>Gâteau roulé</span>'),
 ('<span>Roscón por encargo</span>', '<span>Custom celebration cake</span>', '<span>Galette des rois sur commande</span>'),
 
-# --- soluciones (las tarjetas no enlazan en en/fr: las páginas solo existen en castellano)
+# --- soluciones (las tarjetas enlazan a la página del mismo idioma)
+('class="sol__go">Ver solución', 'class="sol__go">See solution', 'class="sol__go">Voir la solution'),
 ('Sistemas que creamos a medida', 'Systems we build to measure', 'Les systèmes que nous créons sur mesure'),
 ('Lo que más nos piden las empresas pequeñas y medianas. Cada uno se diseña desde cero para vuestro proceso y se conecta con lo que ya usáis.',
  'What small and medium-sized businesses ask us for most. Each one is designed from scratch for your process and connects to the tools you already use.',
@@ -441,9 +443,9 @@ T = [
 ('"Estamos explorando"><span>Estamos explorando<', '"Just exploring"><span>Just exploring<', '"Nous explorons"><span>Nous explorons<'),
 
 # --- pie
-('Especialistas optimizando procesos y creando sistemas desde cero. Trabajamos en toda España.',
- 'Specialists in optimising processes and building systems from scratch. Based in Spain.',
- 'Spécialistes de l’optimisation des processus et de la création de systèmes sur mesure. Basés en Espagne.'),
+('<p>Especialistas optimizando procesos y creando sistemas desde cero.</p>',
+ '<p>Specialists in optimising processes and building systems from scratch.</p>',
+ '<p>Spécialistes de l’optimisation des processus et de la création de systèmes sur mesure.</p>'),
 ('<h4>Soluciones</h4>', '<h4>Solutions</h4>', '<h4>Solutions</h4>'),
 ('<h4>Empresa</h4>', '<h4>Company</h4>', '<h4>Entreprise</h4>'),
 ('<h4>Contacto</h4>', '<h4>Contact</h4>', '<h4>Contact</h4>'),
@@ -457,7 +459,7 @@ T = [
 ('>Partes de trabajo y averías<', '>Work orders and repairs<', '>Bons d’intervention<'),
 ('>Digitalizar procesos<', '>Process digitalisation<', '>Digitalisation<'),
 ('SAP y el resto de marcas citadas pertenecen a sus propietarios', 'SAP and all other brands mentioned belong to their owners', 'SAP et les autres marques citées appartiennent à leurs propriétaires'),
-('>Aviso legal<', '>Legal notice (in Spanish)<', '>Mentions légales (en espagnol)<'),
+('>Aviso legal<', '>Legal notice<', '>Mentions légales<'),
 
 # --- papeles y mensajes del 3D (decorativos, pero mejor en el idioma de la página)
 ("const HAND = [['Costilla 4 kg', 'Butifarra 5 kg', 'Carré s/filete'], ['Pedido lunes', 'Hamb. ¿cuántas?', 'Bandejas x6'], ['Turno sábado', '¿quién cierra?', 'Laura libra'], ['Llamar a Plaza', 'la cámara pita', 'urgente!!']];",
@@ -489,16 +491,20 @@ def generar(lang, col):
         s = s.replace(es, tr)
     if faltan:
         sys.exit(f"[{lang}] Estos textos ya no están en index.html; actualiza su traducción en generador/idiomas.py:\n  - " + "\n  - ".join(faltan))
-    # Tarjetas de soluciones: sin enlace (las páginas solo existen en castellano).
-    s, n = re.subn(r'<a class="sol rv" href="[^"]+">(.*?)<span class="sol__go">.*?</span></a>', r'<div class="sol rv">\1</div>', s, flags=re.S)
-    assert n == len(SLUGS), n
-    s = s.replace('</style>\n</head>', '.sols .sol:hover{transform:none;border-color:var(--line)}\n</style>\n</head>', 1)
-    # Pie: la lista de soluciones lleva a la sección #soluciones de esta misma página.
-    for slug in SLUGS:
-        s = s.replace(f'<a href="{slug}/">', '<a href="#soluciones">')
     # Rutas relativas: la página vive un nivel más abajo (en/ o fr/).
     s = re.sub(r'(\s(?:src|href)=")(?!https?:|#|mailto:|tel:|/|data:|\.\./)', r'\1../', s)
     s = s.replace('"./vendor/', '"../vendor/')
+    # Enlaces a soluciones y aviso legal: a la página del mismo idioma (tarjetas, pie y datos estructurados).
+    for es, tr in SLUGS.items():
+        if not es: continue
+        n = s.count(f'href="../{es}/"')
+        assert n, f"[{lang}] no hay enlaces a {es}/ en la portada"
+        s = s.replace(f'href="../{es}/"', f'href="{tr[lang]}/"')
+        s = s.replace(f'"https://ecuestudio.com/{es}/"', f'"https://ecuestudio.com/{lang}/{tr[lang]}/"')
+    # Capturas del sistema real: versión traducida.
+    for img in CAPTURAS:
+        assert f'src="../img/{img}"' in s, img
+        s = s.replace(f'src="../img/{img}"', f'src="../img/{lang}/{img}"')
     for r in RESTOS:
         body = s[s.index("<body"):]
         if r in body:

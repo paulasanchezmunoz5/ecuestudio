@@ -1,0 +1,501 @@
+{
+ "id": "ejemplo-es",
+ "nom": "Horno de Ejemplo",
+ "lema": {
+  "ca": "Panadería y pastelería de prueba",
+  "es": "Panadería y pastelería de prueba"
+ },
+ "sector": "fleca",
+ "colors": {
+  "primari": "#B5651D",
+  "secundari": "#3B2A1A",
+  "fons": "#FFFFFF",
+  "text": "#1E1A16",
+  "suau": "#FBF5EE"
+ },
+ "logo": "logo.svg",
+ "logoSobreFosc": false,
+ "idiomaDefecte": "es",
+ "paraules": {
+  "botiga": {
+   "ca": "Tienda",
+   "es": "Tienda"
+  },
+  "obrador": {
+   "ca": "Obrador",
+   "es": "Obrador"
+  },
+  "direccio": {
+   "ca": "Dirección",
+   "es": "Dirección"
+  }
+ },
+ "horaLimit": {
+  "defecte": "15:00",
+  "perDia": {
+   "6": "13:00"
+  }
+ },
+ "entregaDema": true,
+ "repartiments": [
+  {
+   "id": "mati",
+   "ca": "Mañana · 6:30",
+   "es": "Mañana · 6:30"
+  },
+  {
+   "id": "migdia",
+   "ca": "Mediodía · 12:00",
+   "es": "Mediodía · 12:00"
+  }
+ ],
+ "canals": [
+  {
+   "id": "botiga",
+   "ca": "Tiendas",
+   "es": "Tiendas",
+   "color": "#3B2A1A"
+  },
+  {
+   "id": "encarrecs",
+   "ca": "Encargos",
+   "es": "Encargos",
+   "color": "#8A3FA0"
+  }
+ ],
+ "funcions": {
+  "merma": true,
+  "encarrecs": true,
+  "comandaFixa": true,
+  "puntejar": true,
+  "observacionsLinia": true
+ },
+ "punts": [
+  {
+   "id": "centre",
+   "codi": "01",
+   "nom": "Tienda Centro",
+   "tipus": "botiga",
+   "canal": "botiga",
+   "adreca": "C. Mayor, 12",
+   "horari": "L-S 7-14 y 17-20:30 · D 8-14",
+   "pesComandes": 1.2,
+   "dies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "placa",
+   "codi": "02",
+   "nom": "Tienda Plaza Mayor",
+   "tipus": "botiga",
+   "canal": "botiga",
+   "adreca": "Pl. Mayor, 3",
+   "horari": "L-S 7-14",
+   "pesComandes": 0.9,
+   "dies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "estacio",
+   "codi": "03",
+   "nom": "Tienda Estación",
+   "tipus": "botiga",
+   "canal": "botiga",
+   "adreca": "Av. de la Estación, 45",
+   "horari": "L-D 6:30-20",
+   "pesComandes": 1.0,
+   "dies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "obrador": {
+  "nom": "Obrador central",
+  "adreca": "Pol. Ind. Norte, nave 4"
+ },
+ "seccions": [
+  {
+   "id": "pa",
+   "ca": "Pan",
+   "es": "Pan",
+   "icona": "🥖"
+  },
+  {
+   "id": "viennoiserie",
+   "ca": "Bollería",
+   "es": "Bollería",
+   "icona": "🥐"
+  },
+  {
+   "id": "coques",
+   "ca": "Cocas",
+   "es": "Cocas",
+   "icona": "🫓"
+  },
+  {
+   "id": "pastisseria",
+   "ca": "Pastelería",
+   "es": "Pastelería",
+   "icona": "🍰"
+  }
+ ],
+ "productes": [
+  {
+   "codi": "PA01",
+   "nom": {
+    "ca": "Barra de cuarto",
+    "es": "Barra de cuarto"
+   },
+   "seccio": "pa",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 5
+  },
+  {
+   "codi": "PA02",
+   "nom": {
+    "ca": "Barra de medio",
+    "es": "Barra de medio"
+   },
+   "seccio": "pa",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 4
+  },
+  {
+   "codi": "PA03",
+   "nom": {
+    "ca": "Pan de payés 1 kg",
+    "es": "Pan de payés 1 kg"
+   },
+   "seccio": "pa",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 4
+  },
+  {
+   "codi": "PA04",
+   "nom": {
+    "ca": "Pan integral",
+    "es": "Pan integral"
+   },
+   "seccio": "pa",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 3
+  },
+  {
+   "codi": "PA05",
+   "nom": {
+    "ca": "Pan de molde",
+    "es": "Pan de molde"
+   },
+   "seccio": "pa",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 2
+  },
+  {
+   "codi": "PA06",
+   "nom": {
+    "ca": "Chapata",
+    "es": "Chapata"
+   },
+   "seccio": "pa",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 3
+  },
+  {
+   "codi": "PA07",
+   "nom": {
+    "ca": "Panecillo",
+    "es": "Panecillo"
+   },
+   "seccio": "pa",
+   "unitat": "u",
+   "unitats": [
+    "u",
+    "caixa"
+   ],
+   "pas": 1,
+   "popularitat": 3
+  },
+  {
+   "codi": "PA08",
+   "nom": {
+    "ca": "Pan de centeno",
+    "es": "Pan de centeno"
+   },
+   "seccio": "pa",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 2
+  },
+  {
+   "codi": "VI01",
+   "nom": {
+    "ca": "Cruasán de mantequilla",
+    "es": "Cruasán de mantequilla"
+   },
+   "seccio": "viennoiserie",
+   "unitat": "u",
+   "unitats": [
+    "u",
+    "safata"
+   ],
+   "pas": 1,
+   "popularitat": 5
+  },
+  {
+   "codi": "VI02",
+   "nom": {
+    "ca": "Napolitana de chocolate",
+    "es": "Napolitana de chocolate"
+   },
+   "seccio": "viennoiserie",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 5
+  },
+  {
+   "codi": "VI03",
+   "nom": {
+    "ca": "Ensaimada",
+    "es": "Ensaimada"
+   },
+   "seccio": "viennoiserie",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 3
+  },
+  {
+   "codi": "VI04",
+   "nom": {
+    "ca": "Magdalena",
+    "es": "Magdalena"
+   },
+   "seccio": "viennoiserie",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 4
+  },
+  {
+   "codi": "VI05",
+   "nom": {
+    "ca": "Caracola de pasas",
+    "es": "Caracola de pasas"
+   },
+   "seccio": "viennoiserie",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 2
+  },
+  {
+   "codi": "CO01",
+   "nom": {
+    "ca": "Coca de chicharrones",
+    "es": "Coca de chicharrones"
+   },
+   "seccio": "coques",
+   "unitat": "u",
+   "unitats": [
+    "u",
+    "kg"
+   ],
+   "pas": 1,
+   "popularitat": 3
+  },
+  {
+   "codi": "CO02",
+   "nom": {
+    "ca": "Coca de vidrio",
+    "es": "Coca de vidrio"
+   },
+   "seccio": "coques",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 3
+  },
+  {
+   "codi": "CO03",
+   "nom": {
+    "ca": "Coca de recapte",
+    "es": "Coca de recapte"
+   },
+   "seccio": "coques",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 2
+  },
+  {
+   "codi": "PS01",
+   "nom": {
+    "ca": "Roscón",
+    "es": "Roscón"
+   },
+   "seccio": "pastisseria",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 2
+  },
+  {
+   "codi": "PS02",
+   "nom": {
+    "ca": "Brazo de gitano",
+    "es": "Brazo de gitano"
+   },
+   "seccio": "pastisseria",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 2
+  },
+  {
+   "codi": "PS03",
+   "nom": {
+    "ca": "Tarta de queso",
+    "es": "Tarta de queso"
+   },
+   "seccio": "pastisseria",
+   "unitat": "u",
+   "pas": 1,
+   "popularitat": 3
+  },
+  {
+   "codi": "PS04",
+   "nom": {
+    "ca": "Lionesa de crema",
+    "es": "Lionesa de crema"
+   },
+   "seccio": "pastisseria",
+   "unitat": "u",
+   "unitats": [
+    "u",
+    "safata"
+   ],
+   "pas": 1,
+   "popularitat": 3
+  }
+ ],
+ "unitats": {
+  "kg": {
+   "ca": "kg",
+   "es": "kg"
+  },
+  "u": {
+   "ca": "u.",
+   "es": "u."
+  },
+  "caixa": {
+   "ca": "caja",
+   "es": "caja"
+  },
+  "safata": {
+   "ca": "bandeja",
+   "es": "bandeja"
+  }
+ },
+ "observacionsExemple": {
+  "ca": [
+   "Bien cocido",
+   "Poco cocido",
+   "Cortado en rebanadas"
+  ],
+  "es": [
+   "Bien cocido",
+   "Poco cocido",
+   "Cortado en rebanadas"
+  ]
+ },
+ "incidenciesExemple": {
+  "ca": [
+   "Ha llegado aplastado",
+   "Faltaba una bandeja",
+   "Ha llegado tarde"
+  ],
+  "es": [
+   "Ha llegado aplastado",
+   "Faltaba una bandeja",
+   "Ha llegado tarde"
+  ]
+ },
+ "encarrecsExemple": [
+  {
+   "codi": "EN01",
+   "nom": {
+    "ca": "Tarta de nata y fresas",
+    "es": "Tarta de nata y fresas"
+   },
+   "mides": [
+    {
+     "ca": "6 raciones",
+     "es": "6 raciones"
+    },
+    {
+     "ca": "8 raciones",
+     "es": "8 raciones"
+    },
+    {
+     "ca": "12 raciones",
+     "es": "12 raciones"
+    }
+   ]
+  },
+  {
+   "codi": "EN02",
+   "nom": {
+    "ca": "Sara",
+    "es": "Sara"
+   },
+   "mides": [
+    {
+     "ca": "6 raciones",
+     "es": "6 raciones"
+    },
+    {
+     "ca": "10 raciones",
+     "es": "10 raciones"
+    }
+   ]
+  },
+  {
+   "codi": "EN03",
+   "nom": {
+    "ca": "Tarta de chocolate",
+    "es": "Tarta de chocolate"
+   },
+   "mides": [
+    "6",
+    "8",
+    "12"
+   ]
+  }
+ ],
+ "demo": {
+  "setmanesHistorial": 8,
+  "comandesPerDiaPerPunt": 1,
+  "simuladorSegons": [
+   45,
+   90
+  ]
+ }
+}

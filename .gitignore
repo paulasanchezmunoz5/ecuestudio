@@ -6,3 +6,4 @@ version-*.html
 names.json
 .DS_Store
 .taste-skill/
+generador/__pycache__/

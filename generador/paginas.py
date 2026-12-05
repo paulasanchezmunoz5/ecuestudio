@@ -1,9 +1,12 @@
-# Genera las páginas de soluciones (SEO), sitemap.xml y robots.txt.
+# Genera las páginas de soluciones (SEO) en castellano, inglés y francés, sitemap.xml y robots.txt.
 # Uso (desde la carpeta de la web):  python3 generador/paginas.py
+# El castellano está aquí (PAGES); el inglés y el francés en generador/paginas_i18n.py (mismos campos).
 # Dominio propio: ecuestudio.com (desde 02-12-2026). Si cambia, cambiar BASE aquí y en index.html y volver a ejecutar.
-import json, os, html
+import json, os, html, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paginas_i18n import LANGS, OG_LOCALE, UI, FLOW as FLOW_TR, PAGES_TR, slug as slug_of, path as path_of, frtypo
 BASE = "https://ecuestudio.com/"
-HOY = "2026-12-02"
+HOY = "2026-12-05"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 ARROW = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -20,7 +23,7 @@ PAGES = [
     slug="optimizacion-de-procesos",
     nav="Optimización de procesos",
     title="Optimización de procesos para empresas | EcueStudio",
-    desc="Especialistas optimizando procesos: analizamos cómo trabaja tu empresa, eliminamos pasos que sobran y creamos el sistema que lo sostiene. Trabajamos en toda España.",
+    desc="Especialistas optimizando procesos: analizamos cómo trabaja tu empresa, eliminamos pasos que sobran y creamos el sistema que lo sostiene.",
     eyebrow="Optimización de procesos",
     h1="Optimización de procesos para empresas",
     lead="Analizamos un proceso de principio a fin (un pedido, un encargo, una incidencia), medimos dónde se pierde el tiempo y lo rediseñamos con menos pasos. Después, si hace falta, creamos el sistema que lo hace funcionar.",
@@ -275,132 +278,186 @@ FLOW = '''<div class="frame"><div class="flow" role="img" aria-label="Ejemplo de
 <div class="after"><h3>Después</h3><ol><li>La tienda pide desde el móvil</li><li>El obrador lo ve y lo prepara</li><li>Todos ven el estado al momento</li></ol></div>
 </div><figcaption>Ejemplo ilustrativo: un pedido entre tienda y obrador, antes y después de optimizar el proceso.</figcaption></div>'''
 
-DIMS = {"../img/sistema-obrador.jpg": (2400, 1500), "../img/sistema-direccio.jpg": (2400, 1500)}
-for _n in ("encargos", "stock", "turnos", "averias"): DIMS[f"../img/ejemplo-{_n}.jpg"] = (1292, 1204)
+DIMS = {"sistema-obrador.jpg": (2400, 1500), "sistema-direccio.jpg": (2400, 1500)}
+for _n in ("encargos", "stock", "turnos", "averias"): DIMS[f"ejemplo-{_n}.jpg"] = (1292, 1204)
 
 def e(s): return html.escape(s, quote=True)
 
-def nav():
-    return f'''<a class="skip" href="#main">Saltar al contenido</a>
+def _fr(o):  # tipografía francesa en todos los textos
+    if isinstance(o, str): return frtypo(o)
+    if isinstance(o, (list, tuple)): return type(o)(_fr(x) for x in o)
+    if isinstance(o, dict): return {k: _fr(v) for k, v in o.items()}
+    return o
+UI["fr"] = _fr(UI["fr"]); FLOW_TR["fr"] = _fr(FLOW_TR["fr"]); PAGES_TR["fr"] = _fr(PAGES_TR["fr"])
+
+def assets(lang):
+    """Prefijo hasta la raíz de la web desde una página de segundo nivel (/slug/ o /en/slug/)."""
+    return "../" if lang == "es" else "../../"
+
+def lang_switch(key, cur):
+    links = "".join(f'<a href="{path_of(key, l)}" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l == cur else '') + f'>{l.upper()}</a>' for l in LANGS)
+    return f'<div class="lang" role="navigation" aria-label="{UI[cur]["lang_aria"]}">{links}</div>'
+
+def hreflang_links(key):
+    out = "".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{path_of(key, l)[1:]}">' for l in LANGS)
+    return out + f'<link rel="alternate" hreflang="x-default" href="{BASE}{path_of(key, "es")[1:]}">'
+
+def nav(lang="es", key=""):
+    u, A = UI[lang], assets(lang)
+    links = "".join(f'<a href="../#{a}">{e(t)}</a>' for a, t in zip(("servicios", "soluciones", "proceso", "preguntas"), u["nav"]))
+    return f'''<a class="skip" href="#main">{e(u["skip"])}</a>
 <header class="nav"><div class="wrap nav__in">
-  <a class="brand" href="../" aria-label="EcueStudio, inicio"><img src="../logo/ecuestudio-logo-oscuro.svg" alt="EcueStudio" width="118" height="28"></a>
-  <nav class="nav__links" aria-label="Principal"><a href="../#servicios">Qué hacemos</a><a href="../#soluciones">Soluciones</a><a href="../#proceso">Cómo trabajamos</a><a href="../#preguntas">Preguntas</a></nav>
-  <a class="btn btn--main" href="../#contacto">Pedir una reunión</a>
+  <a class="brand" href="../" aria-label="{e(u["home_aria"])}"><img src="{A}logo/ecuestudio-logo-oscuro.svg" alt="EcueStudio" width="118" height="28"></a>
+  <nav class="nav__links" aria-label="{e(u["main_aria"])}">{links}</nav>
+  {lang_switch(key, lang)}
+  <a class="btn btn--main" href="../#contacto">{e(u["cta"])}</a>
 </div></header>'''
 
-def footer(prefix="../"):
-    links = "".join(f'<li><a href="{prefix}{p["slug"]}/">{e(p["nav"])}</a></li>' for p in PAGES)
+def footer(lang="es"):
+    u, A = UI[lang], assets(lang)
+    links = "".join(f'<li><a href="../{slug_of(p["slug"], lang)}/">{e(local(p, lang)["nav"])}</a></li>' for p in PAGES)
+    h1, h2, h3 = (e(x) for x in u["foot_h"])
+    m, x, q = (e(x) for x in u["foot_co"])
     return f'''<footer class="foot"><div class="wrap">
   <div class="foot__cols">
-    <div><a class="brand" href="{prefix}"><img src="{prefix}logo/ecuestudio-logo-oscuro.svg" alt="EcueStudio" width="118" height="28"></a><p>Especialistas optimizando procesos y creando sistemas desde cero. Trabajamos en toda España.</p></div>
-    <div><h4>Soluciones</h4><ul>{links}</ul></div>
-    <div><h4>Empresa</h4><ul><li><a href="{prefix}#proceso">Método</a></li><li><a href="{prefix}#ejemplos">Ejemplos</a></li><li><a href="{prefix}#preguntas">Preguntas</a></li></ul></div>
-    <div><h4>Contacto</h4><ul><li><a href="{prefix}#contacto">Solicitar reunión</a></li><li><a href="mailto:info@ecuestudio.com">info@ecuestudio.com</a></li><li><a href="tel:+34683394458">683 394 458</a></li><li><a href="https://www.tiktok.com/@ecuestudio.com" rel="noopener" target="_blank">TikTok</a></li></ul></div>
+    <div><a class="brand" href="../"><img src="{A}logo/ecuestudio-logo-oscuro.svg" alt="EcueStudio" width="118" height="28"></a><p>{e(u["foot_p"])}</p></div>
+    <div><h4>{h1}</h4><ul>{links}</ul></div>
+    <div><h4>{h2}</h4><ul><li><a href="../#proceso">{m}</a></li><li><a href="../#ejemplos">{x}</a></li><li><a href="../#preguntas">{q}</a></li></ul></div>
+    <div><h4>{h3}</h4><ul><li><a href="../#contacto">{e(u["foot_meet"])}</a></li><li><a href="mailto:info@ecuestudio.com">info@ecuestudio.com</a></li><li><a href="tel:+34683394458">{e(u["phone"])}</a></li><li><a href="https://www.tiktok.com/@ecuestudio.com" rel="noopener" target="_blank">TikTok</a></li></ul></div>
   </div>
-  <div class="foot__row"><span>© 2026 EcueStudio</span><span>SAP y el resto de marcas citadas pertenecen a sus propietarios · <a href="{prefix}aviso-legal/">Aviso legal</a></span></div>
+  <div class="foot__row"><span>© 2026 EcueStudio</span><span>{e(u["brands"])} · <a href="../{slug_of("aviso-legal", lang)}/">{e(u["legal"])}</a></span></div>
 </div></footer>'''
 
-def page(p):
-    url = BASE + p["slug"] + "/"
-    if p["visual"] == "flow":
-        vis = FLOW; img = BASE + "og.png"
+def local(p, lang):
+    """La página p (castellano) con los textos del idioma pedido."""
+    if lang == "es": return p
+    t = dict(PAGES_TR[lang][p["slug"]])
+    if t["visual"] != "flow":
+        src = p["visual"][0]
+        t["visual"] = (src.replace("../img/", f"../../img/{lang}/"),) + tuple(t["visual"])
+    return t
+
+def flow(lang):
+    if lang == "es": return FLOW
+    f = FLOW_TR[lang]
+    before = "".join(f'<li class="x">{e(s)}</li>' if i in (2, 3, 4, 6) else f'<li>{e(s)}</li>' for i, s in enumerate(f["b"]))
+    after = "".join(f"<li>{e(s)}</li>" for s in f["a"])
+    return f'''<div class="frame"><div class="flow" role="img" aria-label="{e(f["aria"])}">
+<div><h3>{e(f["before"])}</h3><ol>{before}</ol></div>
+<div class="after"><h3>{e(f["after"])}</h3><ol>{after}</ol></div>
+</div><figcaption>{e(f["cap"])}</figcaption></div>'''
+
+def page(p, lang="es"):
+    key, u, A, t = p["slug"], UI[lang], assets(lang), local(p, lang)
+    url = BASE + path_of(key, lang)[1:]
+    if t["visual"] == "flow":
+        vis = flow(lang); img = BASE + "og.png"
     else:
-        src, alt, cap = p["visual"]
-        vis = f'<figure class="frame" style="margin:0"><img src="{src}" alt="{e(alt)}" width="{DIMS[src][0]}" height="{DIMS[src][1]}" fetchpriority="high"><figcaption>{e(cap)}</figcaption></figure>'
-        img = BASE + src.replace("../", "")
-    signs = "".join(f"<li>{e(s)}</li>" for s in p["signs"])
-    feats = "".join(f'<div class="feat"><i>{ICON}</i><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in p["feats"])
-    ct, gen, us, note = p["cmp"]
-    cmp = (f'<div><h3>Programa genérico</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in gen)}</ul></div>'
-           f'<div class="us"><h3>Con EcueStudio</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in us)}</ul></div>')
-    steps = "".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p></div>" for t, d in STEPS)
-    faqs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in p["faqs"])
-    more = "".join(f'<a href="../{o["slug"]}/"><b>{e(o["nav"])}</b><span>{e(o["eyebrow"])}</span></a>' for o in PAGES if o is not p)
+        src, alt, cap = t["visual"]
+        w, h = DIMS[os.path.basename(src)]
+        vis = f'<figure class="frame" style="margin:0"><img src="{src}" alt="{e(alt)}" width="{w}" height="{h}" fetchpriority="high"><figcaption>{e(cap)}</figcaption></figure>'
+        img = BASE + src.replace(A, "")
+    signs = "".join(f"<li>{e(s)}</li>" for s in t["signs"])
+    feats = "".join(f'<div class="feat"><i>{ICON}</i><h3>{e(a)}</h3><p>{e(d)}</p></div>' for a, d in t["feats"])
+    ct, gen, us, note = t["cmp"]
+    cmp = (f'<div><h3>{e(u["gen"])}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in gen)}</ul></div>'
+           f'<div class="us"><h3>{e(u["us"])}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in us)}</ul></div>')
+    steps = "".join(f"<div><h3>{e(a)}</h3><p>{e(d)}</p></div>" for a, d in u["steps"])
+    faqs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in t["faqs"])
+    more = "".join(f'<a href="../{slug_of(o["slug"], lang)}/"><b>{e(local(o, lang)["nav"])}</b><span>{e(local(o, lang)["eyebrow"])}</span></a>' for o in PAGES if o is not p)
     ld = [
-        {"@context": "https://schema.org", "@type": "Service", "name": p["h1"], "serviceType": p["nav"], "description": p["desc"], "url": url,
-         "areaServed": {"@type": "Country", "name": "España"}, "availableLanguage": "es",
+        {"@context": "https://schema.org", "@type": "Service", "name": t["h1"], "serviceType": t["nav"], "description": t["desc"], "url": url,
+         "availableLanguage": lang,
          "provider": {"@type": "ProfessionalService", "name": "EcueStudio", "url": BASE, "logo": BASE + "logo/ecuestudio-icono.svg"}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Inicio", "item": BASE},
-            {"@type": "ListItem", "position": 2, "name": p["nav"], "item": url}]},
+            {"@type": "ListItem", "position": 1, "name": u["home"], "item": BASE + path_of("", lang)[1:]},
+            {"@type": "ListItem", "position": 2, "name": t["nav"], "item": url}]},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faqs"]]},
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faqs"]]},
     ]
     return f'''<!doctype html>
-<html lang="es">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(p["title"])}</title>
-<meta name="description" content="{e(p["desc"])}">
+<title>{e(t["title"])}</title>
+<meta name="description" content="{e(t["desc"])}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="EcueStudio">
-<meta property="og:title" content="{e(p["title"])}"><meta property="og:description" content="{e(p["desc"])}">
+{hreflang_links(key)}
+<meta property="og:type" content="website"><meta property="og:locale" content="{OG_LOCALE[lang]}"><meta property="og:site_name" content="EcueStudio">
+<meta property="og:title" content="{e(t["title"])}"><meta property="og:description" content="{e(t["desc"])}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{img}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1612">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="{A}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{A}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/paginas.css">
+<link rel="stylesheet" href="{A}css/paginas.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-{nav()}
+{nav(lang, key)}
 <main id="main">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Estás en"><ol><li><a href="../">Inicio</a></li><li aria-current="page">{e(p["nav"])}</li></ol></nav>
+    <nav class="crumbs" aria-label="{e(u["crumbs_aria"])}"><ol><li><a href="../">{e(u["home"])}</a></li><li aria-current="page">{e(t["nav"])}</li></ol></nav>
     <section class="hero">
-      <div><span class="eyebrow">{e(p["eyebrow"])}</span><h1>{e(p["h1"])}</h1><p class="lead">{e(p["lead"])}</p>
-        <div class="ctas"><a class="btn btn--main" href="../#contacto">Pedir una reunión {ARROW}</a><a class="btn btn--ghost" href="../#sistema">Ver un sistema real</a></div></div>
+      <div><span class="eyebrow">{e(t["eyebrow"])}</span><h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p>
+        <div class="ctas"><a class="btn btn--main" href="../#contacto">{e(u["cta"])} {ARROW}</a><a class="btn btn--ghost" href="../#sistema">{e(u["see_real"])}</a></div></div>
       {vis}
     </section>
   </div>
   <section class="s"><div class="wrap">
-    <div class="s__head"><h2>¿Os suena alguna de estas situaciones?</h2><p>Son las señales más habituales de que el proceso pide un cambio. Con una o dos ya merece la pena revisarlo.</p></div>
+    <div class="s__head"><h2>{e(u["signs_h"])}</h2><p>{e(u["signs_p"])}</p></div>
     <ul class="signs">{signs}</ul>
   </div></section>
   <section class="s"><div class="wrap">
-    <div class="s__head"><h2>Qué incluye</h2><p>Cada sistema se diseña desde cero para vuestro proceso. Estas son las piezas más habituales; usamos solo las que necesitáis.</p></div>
+    <div class="s__head"><h2>{e(u["feats_h"])}</h2><p>{e(u["feats_p"])}</p></div>
     <div class="grid3">{feats}</div>
   </div></section>
   <section class="s"><div class="wrap">
-    <div class="s__head"><h2>{e(ct)}</h2><p>Primero optimizamos el proceso. Después construimos solo lo que hace falta.</p></div>
+    <div class="s__head"><h2>{e(ct)}</h2><p>{e(u["cmp_p"])}</p></div>
     <div class="cmp">{cmp}</div>
     <p class="note">{e(note)}</p>
   </div></section>
   <section class="s"><div class="wrap">
-    <div class="s__head"><h2>Cómo trabajamos</h2><p>Un método en tres pasos. Antes de empezar sabéis qué vais a recibir, en qué plazo y a qué precio.</p></div>
+    <div class="s__head"><h2>{e(u["steps_h"])}</h2><p>{e(u["steps_p"])}</p></div>
     <div class="steps">{steps}</div>
   </div></section>
   <section class="s"><div class="wrap faq">
-    <h2>Preguntas frecuentes</h2>
+    <h2>{e(u["faq_h"])}</h2>
     <div>{faqs}</div>
   </div></section>
   <section class="cta"><div class="wrap">
-    <h2>Hablemos de vuestro proceso</h2>
-    <p>Una reunión para entender cómo trabajáis hoy. Os decimos qué mejoraríamos y, si tiene sentido, os damos una propuesta cerrada por escrito.</p>
-    <div class="ctas"><a class="btn btn--main" href="../#contacto">Pedir una reunión {ARROW}</a></div>
+    <h2>{e(u["cta_h"])}</h2>
+    <p>{e(u["cta_p"])}</p>
+    <div class="ctas"><a class="btn btn--main" href="../#contacto">{e(u["cta"])} {ARROW}</a></div>
   </div></section>
   <section class="s"><div class="wrap">
-    <div class="s__head"><h2>Otros sistemas que creamos</h2><p>Todos siguen el mismo método: primero el proceso, después el sistema.</p></div>
+    <div class="s__head"><h2>{e(u["more_h"])}</h2><p>{e(u["more_p"])}</p></div>
     <div class="more">{more}</div>
   </div></section>
 </main>
-{footer()}
-<script src="../avisos.js" defer></script>
+{footer(lang)}
+<script src="{A}avisos.js" defer></script>
 </body>
 </html>
 '''
 
-for p in PAGES:
-    d = os.path.join(ROOT, p["slug"]); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, "index.html"), "w").write(page(p))
+def sitemap():
+    keys = [""] + [p["slug"] for p in PAGES]  # el aviso legal no se indexa (noindex)
+    def alts(k): return "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{path_of(k, l)[1:]}"/>' for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{path_of(k, "es")[1:]}"/>'
+    rows = "".join(f"  <url><loc>{BASE}{path_of(k, l)[1:]}</loc><lastmod>{HOY}</lastmod>{alts(k)}</url>\n" for k in keys for l in LANGS)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + rows + "</urlset>\n")
 
-urls = [BASE, BASE + "en/", BASE + "fr/"] + [BASE + p["slug"] + "/" for p in PAGES]
-open(os.path.join(ROOT, "sitemap.xml"), "w").write(
-    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{u}</loc><lastmod>{HOY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-open(os.path.join(ROOT, "robots.txt"), "w").write(
-    "User-agent: *\nAllow: /\nDisallow: /generador/\nDisallow: /version-\n\nSitemap: " + BASE + "sitemap.xml\n")
-print("ok", len(PAGES), "páginas")
+if __name__ == "__main__":
+    missing = [(l, p["slug"]) for l in LANGS[1:] for p in PAGES if p["slug"] not in PAGES_TR[l]]
+    if missing: sys.exit(f"Faltan traducciones en generador/paginas_i18n.py: {missing}")
+    for lang in LANGS:
+        for p in PAGES:
+            d = os.path.join(ROOT, *([] if lang == "es" else [lang]), slug_of(p["slug"], lang)); os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(p, lang))
+    open(os.path.join(ROOT, "sitemap.xml"), "w").write(sitemap())
+    open(os.path.join(ROOT, "robots.txt"), "w").write(
+        "User-agent: *\nAllow: /\nDisallow: /generador/\nDisallow: /version-\n\nSitemap: " + BASE + "sitemap.xml\n")
+    print("ok", len(PAGES), "páginas ×", len(LANGS), "idiomas")
