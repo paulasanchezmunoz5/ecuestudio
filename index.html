@@ -159,6 +159,14 @@ section.s{position:relative;padding:clamp(100px,13vw,170px) 0}
 .bars span:last-child{background:linear-gradient(180deg,var(--amber),var(--amber2))}
 .big-n{padding:14px 16px 6px;font:650 40px/1 var(--display);font-stretch:102%;color:var(--ink);letter-spacing:-.03em}
 .big-n small{font:600 13px/1 var(--text);color:#3ddc84;margin-left:8px}
+/* gráfico que crece (feedback 05-12): flecha de abajo a la izquierda hasta arriba y el % viajando encima de la punta */
+.grow{position:relative;height:200px}
+.grow .bars{height:200px;padding:74px 16px 14px;box-sizing:border-box}
+.grow .bars span{opacity:.75}
+.grow__svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.grow__line{fill:none;stroke:var(--amber);stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(198,243,107,.55))}
+.grow__head{fill:var(--amber)}
+.grow__tag{position:absolute;left:0;top:0;padding:0;white-space:nowrap;font-size:34px!important;will-change:transform}
 .ex{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,5vw,80px);align-items:start}
 .tabs{display:grid;gap:8px}
 .tab{all:unset;cursor:pointer;display:block;padding:22px 24px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02);transition:border-color .3s,background-color .3s}
@@ -412,7 +420,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
 .facts span{color:var(--ink2);font-size:15.5px}
 .real__note{margin:28px 0 0;color:var(--muted);font-size:13px}
 @media (max-width:1023px){.facts{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.show{padding-right:0;padding-bottom:0}.phone{position:relative;width:62%;margin:-60px 0 0 auto}.facts{grid-template-columns:1fr}.hero h1{font-size:14vw}.ch__big{font-size:11.5vw}}
+@media (max-width:640px){.facts{grid-template-columns:1fr}.hero h1{font-size:14vw}.ch__big{font-size:11.5vw}}
 
 /* contact wizard */
 .contact2{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,80px);align-items:start}
@@ -527,11 +535,14 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
 
 /* ===== mobile fixes (feedback 1-12) ===== */
 @media (max-width:640px){
-  /* real system: bigger desktop capture (zoomed past its sidebar), phone below and smaller */
-  .browser__screen{aspect-ratio:1/1.02;overflow:hidden}
-  .browser__screen img{width:176%;max-width:none;margin-left:-30%}
-  .phone{position:relative;right:auto;bottom:auto;width:58%;margin:26px auto 0;border-radius:28px;padding:7px}
-  .phone img{border-radius:22px}
+  /* real system (feedback 05-12): whole desktop capture, uncut, with the phone overlapping its corner like on desktop */
+  .show{padding-right:0;padding-bottom:118px}
+  .browser{width:92%;border-radius:10px}
+  .browser__bar{height:26px;padding:0 9px;gap:8px}
+  .browser__dots{gap:4px}.browser__dots i{width:7px;height:7px}
+  .browser__url{font-size:9.5px;padding:4px 10px}
+  .phone{position:absolute;right:0;bottom:0;width:37%;margin:0;border-radius:22px;padding:5px;box-shadow:0 30px 60px -18px rgba(0,0,0,.95),0 0 0 1px rgba(238,240,232,.14)}
+  .phone img{border-radius:17px}
   /* services: cards grow with their content instead of cutting it */
   #servicios .card__vis:not(.hub){height:auto;margin-top:22px;padding:0 18px 20px}
   #servicios .card__vis:not(.hub) .ui{position:relative;left:auto!important;right:auto!important;top:auto!important}
@@ -729,8 +740,11 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
           <div class="card__vis" aria-hidden="true">
             <div class="ui" style="left:30px;right:30px;top:0">
               <div class="ui__h">Pedidos completos a la primera <small>14 días</small></div>
-              <div class="big-n">97%<small>+9 pts</small></div>
+              <div class="grow" id="grow">
+              <div class="big-n grow__tag">97%<small>+9 pts</small></div>
+              <svg class="grow__svg"><path class="grow__line"/><path class="grow__head"/></svg>
               <div class="bars"><span style="--h:52%"></span><span style="--h:58%"></span><span style="--h:55%"></span><span style="--h:63%"></span><span style="--h:61%"></span><span style="--h:68%"></span><span style="--h:72%"></span><span style="--h:70%"></span><span style="--h:78%"></span><span style="--h:82%"></span><span style="--h:85%"></span><span style="--h:94%"></span></div>
+              </div>
             </div>
           </div>
         </article>
@@ -1002,6 +1016,46 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .14 });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
   document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
+  // gráfico que crece: la flecha se dibuja y el porcentaje sube montado en su punta
+  const grow = document.getElementById('grow');
+  if (grow) {
+    const svg = grow.querySelector('svg'), line = grow.querySelector('.grow__line'), head = grow.querySelector('.grow__head'), tag = grow.querySelector('.grow__tag');
+    const num = tag.firstChild, pts = tag.querySelector('small');
+    const fin = num.textContent, ptsFin = pts.textContent, sep = /\s%/.test(fin) ? '\u00a0%' : '%';
+    let L = 0, p = reduce ? 1 : 0, done = reduce;
+    const geo = () => {
+      const W = grow.clientWidth, H = grow.clientHeight, b = grow.querySelectorAll('.bars span'), r0 = grow.getBoundingClientRect();
+      // puntos por encima de cada barra, siempre subiendo (nunca baja), y la punta arriba a la derecha
+      let P = [...b].map(e => { const r = e.getBoundingClientRect(); return [r.left - r0.left + r.width / 2, r.top - r0.top - 12]; });
+      for (let i = 1; i < P.length; i++) P[i][1] = Math.min(P[i][1], P[i - 1][1] - 1.5);
+      P.unshift([P[0][0] - 10, P[0][1] + 6]); P.push([Math.min(W - 8, P[P.length - 1][0] + 18), 58]);
+      let d = `M${P[0][0]} ${P[0][1]}`;
+      for (let i = 0; i < P.length - 1; i++) { const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+        d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`; }
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      line.setAttribute('d', d);
+      L = line.getTotalLength(); line.style.strokeDasharray = L;
+    };
+    const draw = () => {
+      line.style.strokeDashoffset = L * (1 - p);
+      const q = line.getPointAtLength(L * p), q2 = line.getPointAtLength(Math.max(0, L * p - 6));
+      const a = Math.atan2(q.y - q2.y, q.x - q2.x), s = 9;
+      head.setAttribute('d', `M${q.x + Math.cos(a) * s} ${q.y + Math.sin(a) * s} L${q.x + Math.cos(a + 2.4) * s} ${q.y + Math.sin(a + 2.4) * s} L${q.x + Math.cos(a - 2.4) * s} ${q.y + Math.sin(a - 2.4) * s}Z`);
+      head.style.opacity = p > .02 ? 1 : 0;
+      const tw = tag.offsetWidth, th = tag.offsetHeight, W = grow.clientWidth;
+      tag.style.transform = `translate(${Math.max(0, Math.min(W - tw, q.x - tw * .75))}px,${q.y - th - 14}px)`;
+      if (done && p >= 1) { num.textContent = fin; pts.textContent = ptsFin; }
+      else { num.textContent = Math.round(88 + 9 * p) + sep; pts.textContent = '+' + Math.round(9 * p) + ' pts'; }
+    };
+    geo(); draw(); addEventListener('load', () => { geo(); draw(); });
+    addEventListener('resize', () => { geo(); draw(); });
+    if (!reduce) new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return; o.disconnect(); geo();
+      const t0 = performance.now() + 250, D = 2200;
+      const tick = t => { const k = Math.min(1, Math.max(0, (t - t0) / D)); p = 1 - Math.pow(1 - k, 3); done = k >= 1; draw(); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }, { threshold: .5 }).observe(grow);
+  }
   const plan = document.getElementById('plan');
   if (plan && !reduce) {
     const items = [...plan.querySelectorAll('.chk')], n = document.getElementById('planN'); let k = 2;
