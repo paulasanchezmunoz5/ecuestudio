@@ -307,7 +307,7 @@ def nav(lang="es", key=""):
     links = "".join(f'<a href="../#{a}">{e(t)}</a>' for a, t in zip(("servicios", "soluciones", "proceso", "preguntas"), u["nav"]))
     return f'''<a class="skip" href="#main">{e(u["skip"])}</a>
 <header class="nav"><div class="wrap nav__in">
-  <a class="brand" href="../" aria-label="{e(u["home_aria"])}"><img src="{A}logo/ecuestudio-logo-oscuro.svg" alt="EcueStudio" width="118" height="28"></a>
+  <a class="brand" href="../" aria-label="{e(u["home_aria"])}"><img src="{A}logo/ecuestudio-logo-oscuro.svg" alt="EcueStudio" width="148" height="22"></a>
   <nav class="nav__links" aria-label="{e(u["main_aria"])}">{links}</nav>
   {lang_switch(key, lang)}
   <a class="btn btn--main" href="../#contacto">{e(u["cta"])}</a>
@@ -320,7 +320,7 @@ def footer(lang="es"):
     m, x, q = (e(x) for x in u["foot_co"])
     return f'''<footer class="foot"><div class="wrap">
   <div class="foot__cols">
-    <div><a class="brand" href="../"><img src="{A}logo/ecuestudio-logo-oscuro.svg" alt="EcueStudio" width="118" height="28"></a><p>{e(u["foot_p"])}</p></div>
+    <div><a class="brand" href="../"><img src="{A}logo/ecuestudio-logo-oscuro.svg" alt="EcueStudio" width="148" height="22"></a><p>{e(u["foot_p"])}</p></div>
     <div><h4>{h1}</h4><ul>{links}</ul></div>
     <div><h4>{h2}</h4><ul><li><a href="../#proceso">{m}</a></li><li><a href="../#ejemplos">{x}</a></li><li><a href="../#preguntas">{q}</a></li></ul></div>
     <div><h4>{h3}</h4><ul><li><a href="../#contacto">{e(u["foot_meet"])}</a></li><li><a href="mailto:info@ecuestudio.com">info@ecuestudio.com</a></li><li><a href="tel:+34683394458">{e(u["phone"])}</a></li><li><a href="https://www.tiktok.com/@ecuestudio.com" rel="noopener" target="_blank">TikTok</a></li></ul></div>
