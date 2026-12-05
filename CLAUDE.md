@@ -17,7 +17,7 @@ Diseña como un **diseñador UI senior de una agencia premiada** (nivel Awwwards
 - **Castellano como idioma principal, nada en catalán**, también nombres de ejemplo y capturas. Desde 05-12-2026 toda la web está también en **inglés (`en/`) y francés (`fr/`)**: portada, las 7 páginas de soluciones y el aviso legal, con selector ES·EN·FR en todas las páginas (ver «Idiomas» en Técnico). No poner «trabajamos en toda España» ni nada parecido (ni «Based in Spain»): la web es multilingüe (decisión de Paula, 05-12-2026). No mencionar el formato de las reuniones (ni videollamada ni presencial).
 - Copia en castellano, clara, sin palabras huecas ("innovador", "soluciones integrales", "potenciar"...).
 - No inventar clientes, testimonios ni cifras de resultados. Los ejemplos son "ejemplos de lo que construimos".
-- La marca es **EcueStudio** (dominio ecuestudio.com). Logo: «e» de un trazo con punto (`logo/`).
+- La marca es **EcueStudio** (dominio ecuestudio.com). Logo: propuesta A «Punto» (desde 05-12-2026): «e» gruesa marfil con corte recto y punto lima + «EcueStudio» de un color con el punto de la i lima (`logo/`; originales en `13-ecuestudio-captacion/logo-propuestas/a-punto/`).
 - SEO: las páginas de soluciones salen de `generador/paginas.py` (no tocar sus `index.html` a mano, en ningún idioma). El titular de la portada es «Especialistas optimizando procesos» (exactamente así, decidido por Paula); las palabras de búsqueda (CRM a medida, aplicación de pedidos, control de stock…) van en las páginas de soluciones, la sección #soluciones, el título y la descripción.
 
 ## Técnico
