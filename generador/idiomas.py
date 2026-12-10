@@ -9,18 +9,18 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from paginas_i18n import SLUGS
-CAPTURAS = ["sistema-obrador.jpg", "sistema-direccio.jpg", "sistema-tienda.jpg"]
+CAPTURAS = ["sistema-obrador.jpg", "sistema-direccion.jpg", "sistema-tienda.jpg"]
 
 # (castellano, inglés, francés). Se aplican de más largo a más corto, en todas las apariciones.
 T = [
 # --- cabecera, SEO y datos estructurados
 ('<html lang="es">', '<html lang="en">', '<html lang="fr">'),
-('EcueStudio · Optimización de procesos y sistemas a medida para empresas',
- 'EcueStudio · Process optimisation and custom business systems',
- 'EcueStudio · Optimisation des processus et systèmes sur mesure pour entreprises'),
-('Especialistas optimizando procesos. Creamos desde cero CRM, aplicaciones de pedidos, control de stock, turnos y partes de trabajo a medida para empresas pequeñas y medianas.',
- 'Process optimisation specialists. We build custom CRMs, order management apps, stock control, staff scheduling and work order systems from scratch for small and medium-sized businesses.',
- 'Spécialistes de l’optimisation des processus. Nous créons de zéro des CRM, applications de commandes, gestion des stocks, plannings et bons d’intervention sur mesure pour les PME.'),
+('Optimización de procesos y sistemas a medida | EcueStudio',
+ 'Process optimisation and custom systems | EcueStudio',
+ 'Optimisation des processus, systèmes sur mesure | EcueStudio'),
+('Especialistas optimizando procesos. Creamos desde cero CRM, aplicaciones de pedidos, control de stock, turnos y partes de trabajo a medida para pymes.',
+ 'Process optimisation specialists. We build custom CRMs, order apps, stock control, staff scheduling and work order systems from scratch for SMEs.',
+ 'Spécialistes de l’optimisation des processus. Nous créons de zéro CRM, applications de commandes, stocks, plannings et bons d’intervention pour les PME.'),
 ('<link rel="canonical" href="https://ecuestudio.com/">', '<link rel="canonical" href="https://ecuestudio.com/en/">', '<link rel="canonical" href="https://ecuestudio.com/fr/">'),
 ('<meta property="og:url" content="https://ecuestudio.com/">', '<meta property="og:url" content="https://ecuestudio.com/en/">', '<meta property="og:url" content="https://ecuestudio.com/fr/">'),
 ('content="es_ES"', 'content="en_GB"', 'content="fr_FR"'),

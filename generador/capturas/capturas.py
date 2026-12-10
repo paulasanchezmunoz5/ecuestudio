@@ -1,5 +1,5 @@
 # Capturas traducidas (inglés y francés) para la web: img/en/ e img/fr/.
-#   - sistema-obrador/direccio/tienda.jpg: la herramienta de pedidos real (motor de productos/pedidos-internos/)
+#   - sistema-obrador/direccion/tienda.jpg: la herramienta de pedidos real (motor de productos/pedidos-internos/)
 #     con los datos de demo «Horno de Ejemplo» (demo-es/), traducida en una copia temporal.
 #   - ejemplo-turnos/averias/stock/encargos.jpg: los paneles de #ejemplos de en/index.html y fr/index.html.
 # No toca pedidos-internos (construir.py --datos/--sortida escribe en una carpeta temporal) ni las demos de clientes.
@@ -111,7 +111,7 @@ if __name__ == "__main__":
     for lang in ("en", "fr"):
         os.makedirs(os.path.join(WEB, "img", lang), exist_ok=True)
         for n in ("obrador", "direccio", "tienda"):
-            subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", os.path.join(TMP, f"{lang}-{n}.png"), "--out", os.path.join(WEB, "img", lang, f"sistema-{n}.jpg")], check=True, stdout=subprocess.DEVNULL)
+            subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", os.path.join(TMP, f"{lang}-{n}.png"), "--out", os.path.join(WEB, "img", lang, "sistema-%s.jpg" % ("direccion" if n == "direccio" else n))], check=True, stdout=subprocess.DEVNULL)
         for n in ("turnos", "averias", "stock", "encargos"):
             subprocess.run(["sips", "-z", "1204", "1292", "-s", "format", "jpeg", "-s", "formatOptions", "82", os.path.join(TMP, f"{lang}-ejemplo-{n}.png"), "--out", os.path.join(WEB, "img", lang, f"ejemplo-{n}.jpg")], check=True, stdout=subprocess.DEVNULL)
     print("ok: capturas en img/en/ e img/fr/ (revísalas antes de publicar)")

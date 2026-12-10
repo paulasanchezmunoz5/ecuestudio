@@ -59,7 +59,7 @@ PAGES = [
     slug="crm-a-medida",
     nav="CRM a medida",
     title="CRM a medida para empresas pequeñas | EcueStudio",
-    desc="CRM a medida para empresas pequeñas y medianas: clientes, presupuestos, seguimiento y avisos en un solo sitio, diseñado para vuestro proceso comercial. Sin funciones que no usáis.",
+    desc="CRM a medida para empresas pequeñas y medianas: clientes, presupuestos, seguimiento y avisos en un solo sitio, diseñado para vuestro proceso comercial.",
     eyebrow="CRM a medida",
     h1="CRM a medida para empresas pequeñas",
     lead="Un CRM sencillo, diseñado para cómo vendéis vosotros: vuestros clientes, vuestros presupuestos y vuestro seguimiento en un solo sitio. Sin pagar por cien funciones que no usáis ni adaptar el equipo a un programa pensado para otros.",
@@ -94,8 +94,8 @@ PAGES = [
   dict(
     slug="aplicacion-de-pedidos",
     nav="Aplicación de pedidos",
-    title="Aplicación de pedidos y seguimiento de pedidos a medida | EcueStudio",
-    desc="Aplicación de pedidos a medida para empresas: pedidos entre tiendas, obrador, almacén y clientes, con seguimiento del estado en tiempo real. Ejemplo real con capturas.",
+    title="Aplicación de pedidos a medida con seguimiento | EcueStudio",
+    desc="Aplicación de pedidos a medida: pedidos entre tiendas, obrador, almacén y clientes, con el estado de cada pedido en tiempo real. Ejemplo real con capturas.",
     eyebrow="Pedidos y seguimiento",
     h1="Aplicación de pedidos con seguimiento en tiempo real",
     lead="Una aplicación para hacer, preparar y seguir pedidos: entre tiendas y obrador, entre delegaciones y almacén o entre vuestros clientes y vosotros. Cada pedido con su estado, sin llamadas ni mensajes para saber cómo va.",
@@ -130,8 +130,8 @@ PAGES = [
   dict(
     slug="control-de-stock",
     nav="Control de stock",
-    title="Programa de control de stock e inventario a medida | EcueStudio",
-    desc="Programa de control de stock e inventario a medida: existencias en tiempo real, avisos de mínimos y propuestas de compra automáticas. Para distribuidoras, comercios y obradores.",
+    title="Control de stock e inventario a medida | EcueStudio",
+    desc="Programa de control de stock a medida: existencias en tiempo real, avisos de mínimos y propuestas de compra automáticas. Para comercios y obradores.",
     eyebrow="Stock e inventario",
     h1="Programa de control de stock e inventario a medida",
     lead="Saber qué queda de cada producto sin contar a mano, recibir un aviso antes de quedaros sin algo y tener la propuesta de compra preparada. Diseñado para vuestro almacén y vuestra forma de comprar.",
@@ -167,7 +167,7 @@ PAGES = [
     slug="gestion-de-turnos",
     nav="Gestión de turnos",
     title="Aplicación para gestionar turnos de personal | EcueStudio",
-    desc="Aplicación a medida para gestionar turnos y horarios de personal: cuadrantes en minutos, cambios desde el móvil y control de horas. Para restaurantes, comercios y equipos con turnos.",
+    desc="Aplicación a medida para gestionar turnos y horarios de personal: cuadrantes en minutos, cambios desde el móvil y control de horas. Para equipos con turnos.",
     eyebrow="Turnos de personal",
     h1="Aplicación para gestionar turnos de personal",
     lead="El cuadrante semanal en minutos, los cambios pedidos y aprobados desde el móvil y las horas de cada persona controladas. Diseñada para vuestros locales, vuestros puestos y vuestras reglas.",
@@ -203,7 +203,7 @@ PAGES = [
     slug="partes-de-trabajo",
     nav="Partes de trabajo y averías",
     title="App de partes de trabajo y gestión de averías | EcueStudio",
-    desc="App a medida para servicios técnicos: avisos y averías con prioridad, asignación de técnicos, partes de trabajo desde el móvil con fotos y firma, y aviso al cliente.",
+    desc="App a medida para servicios técnicos: averías con prioridad, asignación de técnicos, partes desde el móvil con fotos y firma, y aviso al cliente.",
     eyebrow="Avisos, averías y partes de trabajo",
     h1="App de partes de trabajo y gestión de averías",
     lead="Cada aviso entra con su prioridad, se asigna al técnico adecuado y el parte de trabajo se cierra desde el móvil, con fotos y firma del cliente. La oficina ve todo en directo y el cliente sabe cuándo llegáis.",
@@ -238,12 +238,12 @@ PAGES = [
   dict(
     slug="digitalizar-procesos",
     nav="Digitalizar procesos",
-    title="Digitalizar procesos de empresa: del Excel y el WhatsApp a un sistema | EcueStudio",
-    desc="Digitalizamos los procesos de tu empresa: del papel, el WhatsApp y el Excel a un único sistema diseñado desde cero, fácil para el equipo y conectado con lo que ya usáis.",
+    title="Digitalizar procesos de empresa | EcueStudio",
+    desc="Digitalizamos los procesos de tu empresa: del papel, el WhatsApp y el Excel a un único sistema diseñado desde cero y conectado con lo que ya usáis.",
     eyebrow="Digitalización de procesos",
     h1="Digitalizar procesos: del papel, el WhatsApp y el Excel a un sistema",
     lead="Si vuestra empresa funciona con hojas de cálculo, grupos de WhatsApp y libretas, no os hace falta un programa enorme. Os hace falta un sistema sencillo, diseñado para vuestro proceso, que el equipo use desde el primer día.",
-    visual=("../img/sistema-direccio.jpg", "Pantalla de dirección de un sistema real: pedidos de hoy, porcentaje servido completo, tiempo medio y pedidos por estado", "Sistema real que hemos diseñado desde cero: pantalla de dirección (datos de demostración)."),
+    visual=("../img/sistema-direccion.jpg", "Pantalla de dirección de un sistema real: pedidos de hoy, porcentaje servido completo, tiempo medio y pedidos por estado", "Sistema real que hemos diseñado desde cero: pantalla de dirección (datos de demostración)."),
     signs=[
         "Hay un Excel tan importante que si se rompe se para la empresa.",
         "Varias personas trabajan sobre copias distintas del mismo archivo.",
@@ -278,7 +278,7 @@ FLOW = '''<div class="frame"><div class="flow" role="img" aria-label="Ejemplo de
 <div class="after"><h3>Después</h3><ol><li>La tienda pide desde el móvil</li><li>El obrador lo ve y lo prepara</li><li>Todos ven el estado al momento</li></ol></div>
 </div><figcaption>Ejemplo ilustrativo: un pedido entre tienda y obrador, antes y después de optimizar el proceso.</figcaption></div>'''
 
-DIMS = {"sistema-obrador.jpg": (2400, 1500), "sistema-direccio.jpg": (2400, 1500)}
+DIMS = {"sistema-obrador.jpg": (2400, 1500), "sistema-direccion.jpg": (2400, 1500)}
 for _n in ("encargos", "stock", "turnos", "averias"): DIMS[f"ejemplo-{_n}.jpg"] = (1292, 1204)
 
 def e(s): return html.escape(s, quote=True)
